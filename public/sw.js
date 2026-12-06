@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gofolio-v2';
+const CACHE_NAME = 'gofolio-v3';
 
 const STATIC_ASSETS = [
   '/',

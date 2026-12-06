@@ -1,0 +1,405 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   Studio layer: the art-directed homepage, floating gallery and motion system.
+   Builds on the tokens in index.css (ink, bone, signal lime).
+   ────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+}
+
+html {
+  scrollbar-gutter: stable;
+  scrollbar-color: #2a2a2e #09090b;
+}
+
+.font-serif-accent {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+/* Film grain: one fixed layer, no per-frame cost. */
+.studio-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Mono micro-label used across the studio pages. */
+.studio-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+/* ── Floating gallery ─────────────────────────────────────────────────── */
+
+.fg-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.fg-slot {
+  position: absolute;
+  will-change: transform;
+}
+
+.fg-ambient {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .fg-ambient {
+    display: block;
+  }
+}
+
+.fg-float {
+  animation: fg-drift var(--fd, 9s) ease-in-out var(--fdelay, 0s) infinite;
+  will-change: transform;
+}
+
+.is-settling .fg-float {
+  animation-play-state: paused;
+}
+
+@keyframes fg-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(var(--fx, 6px), calc(var(--fy, 10px) * -1), 0) rotate(var(--fr, 0.8deg));
+  }
+  66% {
+    transform: translate3d(calc(var(--fx, 6px) * -0.6), var(--fy, 10px), 0)
+      rotate(calc(var(--fr, 0.8deg) * -0.7));
+  }
+}
+
+.fg-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fg-card:hover,
+.fg-card:focus-visible {
+  transform: translate3d(0, -6px, 0) scale(1.045);
+}
+
+.fg-frame,
+.ix-frame {
+  will-change: transform; /* own layer: travels between gallery and index */
+}
+
+.fg-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  box-shadow:
+    0 40px 80px -40px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(244, 241, 234, 0.08);
+}
+
+.fg-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Depth shade: far cards sit in shadow; hovering another card deepens it. */
+.fg-shade {
+  position: absolute;
+  inset: 0;
+  background: #050506;
+  opacity: var(--shade, 0);
+  pointer-events: none;
+  transition: opacity 500ms ease;
+}
+
+.fg-stage.has-hover .fg-slot:not(.is-hover) .fg-shade {
+  opacity: calc(var(--shade, 0) + 0.42);
+}
+
+.fg-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-bottom: 0.6rem;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.fg-label strong {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--text-primary);
+}
+
+.fg-meta {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition:
+    max-height 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 400ms ease;
+}
+
+.fg-slot.is-hover .fg-meta {
+  max-height: 2rem;
+  opacity: 1;
+}
+
+/* ── Bizdecode visual (in development: abstract, no fake UI) ──────────── */
+
+.bz-visual {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d0f0a;
+  color: var(--text-primary);
+}
+
+.bz-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(199, 244, 100, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(199, 244, 100, 0.09) 1px, transparent 1px);
+  background-size: 12cqw 12cqw;
+  mask-image: radial-gradient(circle at 70% 40%, black 10%, transparent 75%);
+}
+
+.bz-radar {
+  position: absolute;
+  right: -14cqw;
+  top: -18cqw;
+  width: 86cqw;
+  height: 86cqw;
+}
+
+.bz-sweep {
+  transform-origin: 50% 50%;
+  animation: bz-spin 6s linear infinite;
+}
+
+@keyframes bz-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bz-word {
+  position: absolute;
+  left: 6cqw;
+  bottom: 9cqw;
+  font-family: var(--font-display);
+  font-size: 15cqw;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+
+.bz-sub {
+  position: absolute;
+  left: 6.4cqw;
+  bottom: 4.5cqw;
+  font-family: var(--font-mono);
+  font-size: 3.1cqw;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.55);
+}
+
+.bz-tag {
+  position: absolute;
+  left: 6cqw;
+  top: 6cqw;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6cqw;
+  border: 1px solid rgba(199, 244, 100, 0.35);
+  padding: 1.2cqw 2.2cqw;
+  font-family: var(--font-mono);
+  font-size: 2.8cqw;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.bz-tag::before {
+  content: "";
+  width: 1.6cqw;
+  height: 1.6cqw;
+  border-radius: 999px;
+  background: var(--signal);
+  animation: studio-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes studio-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.studio-pulse {
+  animation: studio-pulse 1.8s ease-in-out infinite;
+}
+
+/* ── Hero scroll cue ─────────────────────────────────────────────────── */
+
+.studio-scroll-cue {
+  position: relative;
+  width: 1px;
+  height: 44px;
+  overflow: hidden;
+  background: var(--line-strong);
+}
+
+.studio-scroll-cue::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 1px;
+  height: 40%;
+  background: var(--signal);
+  animation: studio-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes studio-cue {
+  to {
+    top: 110%;
+  }
+}
+
+/* ── Project index rows ──────────────────────────────────────────────── */
+
+.ix-row {
+  position: relative;
+  isolation: isolate;
+}
+
+.ix-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-alt);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ix-row:hover::before,
+.ix-row:focus-within::before,
+.ix-row.is-focus::before {
+  transform: scaleY(1);
+}
+
+.ix-title {
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), color 300ms ease;
+}
+
+.ix-row:hover .ix-title {
+  transform: translateX(0.35em);
+}
+
+.ix-frame img {
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ix-row:hover .ix-frame img {
+  transform: scale(1.05);
+}
+
+/* ── Scenes ──────────────────────────────────────────────────────────── */
+
+.scene-field {
+  position: relative;
+  overflow: hidden;
+}
+
+.scene-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Archive list ────────────────────────────────────────────────────── */
+
+.ar-row {
+  transition: color 300ms ease;
+}
+
+.ar-list:hover .ar-row {
+  color: var(--text-tertiary);
+}
+
+.ar-list:hover .ar-row:hover {
+  color: var(--text-primary);
+}
+
+.ar-arrow {
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ar-row:hover .ar-arrow {
+  transform: translate(3px, -3px) rotate(0deg);
+}
+
+/* Sections below the fold skip layout and paint until they approach the
+   viewport. This keeps the gallery's layout measurements cheap. */
+.studio-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
+
+/* ── Magnetic + cursor ───────────────────────────────────────────────── */
+
+.studio-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-float,
+  .bz-sweep,
+  .studio-scroll-cue::after {
+    animation: none !important;
+  }
+}

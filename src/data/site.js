@@ -7,7 +7,7 @@ export const site = {
   intro:
     "I'm a product-minded AI developer with a background in UI/UX design. I work from the problem and interface through AI integration, full-stack build, and deployment.",
   availability: 'Open to AI product engineering roles and product collaborations',
-  location: 'Nigeria · Remote',
+  location: 'Lagos, Nigeria · Remote',
   email: 'fabianokechukwu6@gmail.com',
   links: {
     github: 'https://github.com/Fabulousdesignr',
