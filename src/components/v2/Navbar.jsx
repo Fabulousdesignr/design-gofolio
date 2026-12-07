@@ -9,6 +9,7 @@ import { useContactModal } from '../../context/ContactModalContext';
 const NAV = [
   { label: 'Home', to: '/' },
   { label: 'Work', to: '/work' },
+  { label: 'Labs', to: '/labs' },
   { label: 'About', to: '/about' },
   { label: 'Capabilities', to: '/capabilities' },
   { label: 'Contact', to: '/contact' },
@@ -102,7 +103,7 @@ export default function Navbar({ transparentAtTop = false }) {
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
-            {NAV.slice(0, 4).map((item) => (
+            {NAV.slice(0, 5).map((item) => (
               <NavLink key={item.to} to={item.to} className={linkClass} end={item.to === '/'}>
                 {({ isActive }) => (
                   <>

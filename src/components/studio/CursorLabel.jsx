@@ -60,7 +60,7 @@ function CursorLabelInner() {
             animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
             exit={{ opacity: 0, scale: 0.6 }}
             transition={{ duration: 0.25 }}
-            className="absolute left-0 top-0 inline-flex origin-top-left items-center gap-2 whitespace-nowrap bg-signal px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-paper-ink"
+            className="absolute left-0 top-0 inline-flex origin-top-left items-center gap-2 whitespace-nowrap bg-paper px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-paper-ink"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-paper-ink" />
             {label}

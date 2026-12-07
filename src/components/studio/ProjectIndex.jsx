@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, X } from 'lucide-react';
-import { featuredProjects, indexFilters } from '../../data/featured';
+import { featuredProjects } from '../../data/featured';
 import { EASE_IN_OUT, EASE_OUT, TRAVEL } from '../../lib/motion';
 import ProjectVisual from './ProjectVisual';
 
-// Full-screen project index. The gallery frames fly into the preview slots
-// here (shared layoutId), so opening it reads as the floating composition
-// reorganising itself rather than a new page appearing.
+// Full-screen index of the four featured projects. The two hero cards fly
+// into their preview slots here (shared layoutId), so opening it reads as the
+// composition reorganising itself rather than a new page appearing.
 export default function ProjectIndex({ open, focusId, origin, onClose }) {
   return (
     <AnimatePresence>
@@ -23,13 +23,10 @@ function ratioNumber(ratio) {
 }
 
 function IndexPanel({ focusId, origin, onClose }) {
-  const [filter, setFilter] = useState('all');
   const [highlight, setHighlight] = useState(focusId);
   const scroller = useRef(null);
   const closeRef = useRef(null);
   const reduce = useReducedMotion();
-
-  const list = featuredProjects.filter((p) => filter === 'all' || p.group === filter);
 
   // Modal behaviour: close on Escape, keep focus inside, and hand focus back
   // to whatever opened the index. The page underneath is not scroll-locked by
@@ -134,32 +131,15 @@ function IndexPanel({ focusId, origin, onClose }) {
                 Index
               </span>
               <span className="studio-label">
-                {String(list.length).padStart(2, '0')} /{' '}
-                {String(featuredProjects.length).padStart(2, '0')}
+                {String(featuredProjects.length).padStart(2, '0')} featured
               </span>
             </p>
-
-            <div
-              className="hidden items-center gap-1 border border-line p-1 sm:flex"
-              role="group"
-              aria-label="Filter projects"
-            >
-              {indexFilters.map((f) => (
-                <FilterButton
-                  key={f.id}
-                  group="wide"
-                  filter={f}
-                  active={filter === f.id}
-                  onSelect={setFilter}
-                />
-              ))}
-            </div>
 
             <button
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="group inline-flex items-center gap-3 border border-line-strong px-3.5 py-2 text-[12px] font-medium text-text-primary transition-colors hover:border-signal-border hover:text-signal"
+              className="group inline-flex items-center gap-3 border border-line-strong px-3.5 py-2 text-[12px] font-medium text-text-primary transition-colors hover:border-text-secondary"
             >
               <span className="hidden sm:inline">Back to gallery</span>
               <span className="sm:hidden">Close</span>
@@ -173,22 +153,6 @@ function IndexPanel({ focusId, origin, onClose }) {
               />
             </button>
           </motion.div>
-
-          <div
-            className="site-shell flex gap-1 pb-3 sm:hidden"
-            role="group"
-            aria-label="Filter projects"
-          >
-            {indexFilters.map((f) => (
-              <FilterButton
-                key={f.id}
-                group="narrow"
-                filter={f}
-                active={filter === f.id}
-                onSelect={setFilter}
-              />
-            ))}
-          </div>
         </header>
 
         <div className="site-shell pb-24 pt-10 md:pt-16">
@@ -203,27 +167,25 @@ function IndexPanel({ focusId, origin, onClose }) {
             exit={{ opacity: 0, transition: { duration: 0.2 } }}
             className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between"
           >
-            <h2 className="font-display text-[clamp(2.6rem,7vw,6.5rem)] font-bold leading-[0.9] tracking-[-0.055em] text-text-primary">
-              Selected <span className="font-serif-accent text-signal">projects</span>
+            <h2 className="font-display text-[clamp(2.4rem,5.5vw,5rem)] font-bold leading-[0.95] tracking-[-0.05em] text-text-primary">
+              Selected <span className="font-serif-accent text-text-secondary">projects</span>
             </h2>
             <p className="max-w-sm text-sm leading-relaxed text-text-secondary">
-              AI products I have designed and built, alongside the product design work they grew out
-              of. Open any project for the full case study.
+              Four products where design, AI and engineering meet. Open any project for the full
+              case study.
             </p>
           </motion.div>
 
           <ul className="border-t border-line">
-            <AnimatePresence mode="popLayout" initial={false} propagate>
-              {list.map((project, i) => (
-                <IndexRow
-                  key={project.id}
-                  project={project}
-                  order={i}
-                  number={featuredProjects.indexOf(project) + 1}
-                  highlighted={highlight === project.id}
-                />
-              ))}
-            </AnimatePresence>
+            {featuredProjects.map((project, i) => (
+              <IndexRow
+                key={project.id}
+                project={project}
+                order={i}
+                number={i + 1}
+                highlighted={highlight === project.id}
+              />
+            ))}
           </ul>
 
           <motion.div
@@ -235,7 +197,7 @@ function IndexPanel({ focusId, origin, onClose }) {
             <p className="studio-label">More work: SaaS, fintech, gaming and the web</p>
             <Link
               to="/work"
-              className="inline-flex items-center gap-2 text-sm font-medium text-text-primary transition-colors hover:text-signal"
+              className="inline-flex items-center gap-2 text-sm font-medium text-text-primary transition-colors hover:text-text-secondary"
             >
               Open the full archive
               <ArrowUpRight size={15} aria-hidden="true" />
@@ -247,34 +209,12 @@ function IndexPanel({ focusId, origin, onClose }) {
   );
 }
 
-function FilterButton({ group, filter, active, onSelect }) {
-  return (
-    <button
-      type="button"
-      onClick={() => onSelect(filter.id)}
-      aria-pressed={active}
-      className={`relative px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${
-        active ? 'text-paper-ink' : 'text-text-secondary hover:text-text-primary'
-      }`}
-    >
-      {active ? (
-        <motion.span
-          layoutId={`index-filter-pill-${group}`}
-          className="absolute inset-0 bg-paper"
-          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-        />
-      ) : null}
-      <span className="relative">{filter.label}</span>
-    </button>
-  );
-}
-
 function IndexRow({ project, order, number, highlighted }) {
   const r = ratioNumber(project.ratio);
-  const frameWidth = `min(100%, ${Math.round(300 * r)}px)`;
+  const frameWidth = `min(100%, ${Math.round(340 * r)}px)`;
 
   const textIn = {
-    initial: { opacity: 0, y: 26 },
+    initial: { opacity: 0, y: 20 },
     animate: {
       opacity: 1,
       y: 0,
@@ -284,62 +224,40 @@ function IndexRow({ project, order, number, highlighted }) {
   };
 
   const body = (
-    <div className="grid grid-cols-1 gap-6 py-8 md:grid-cols-12 md:gap-8 md:py-10">
-      <div className="order-2 md:order-1 md:col-span-5">
+    <div className="grid grid-cols-1 gap-7 py-9 md:grid-cols-12 md:items-center md:gap-10 md:py-12">
+      <div className="order-2 md:order-1 md:col-span-6">
         <motion.div {...textIn} className="will-change-transform">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="font-mono text-[11px] text-signal">
+            <span className="font-mono text-[11px] text-text-tertiary">
               {String(number).padStart(2, '0')}
             </span>
             <span className="studio-label">{project.category}</span>
             <StatusTag project={project} />
           </div>
-          <h3 className="ix-title mt-4 font-display text-[clamp(2.4rem,5vw,4.6rem)] font-bold leading-[0.92] tracking-[-0.05em] text-text-primary">
+          <h3 className="ix-title mt-4 font-display text-[clamp(2.2rem,4.4vw,4rem)] font-bold leading-[0.95] tracking-[-0.045em] text-text-primary">
             {project.title}
           </h3>
           <p className="mt-5 max-w-md text-[15px] leading-relaxed text-text-secondary">
             {project.description}
           </p>
+          <p
+            className={`mt-7 inline-flex items-center gap-2 text-sm font-medium ${
+              project.href ? 'text-text-primary' : 'text-text-tertiary'
+            }`}
+          >
+            {project.hrefLabel}
+            {project.href ? (
+              <ArrowUpRight size={15} aria-hidden="true" className="ar-arrow" />
+            ) : null}
+          </p>
         </motion.div>
       </div>
 
-      <div className="order-3 md:order-2 md:col-span-3">
-        <motion.dl {...textIn} className="space-y-5 will-change-transform md:pt-9">
-          <div>
-            <dt className="studio-label">My contribution</dt>
-            <dd className="mt-1.5 text-sm text-text-primary">{project.contribution}</dd>
-          </div>
-          {project.stack.length ? (
-            <div>
-              <dt className="studio-label">{project.stackLabel}</dt>
-              <dd className="mt-2 flex flex-wrap gap-1.5">
-                {project.stack.map((s) => (
-                  <span key={s} className="chip">
-                    {s}
-                  </span>
-                ))}
-              </dd>
-            </div>
-          ) : null}
-          <div>
-            <dt className="sr-only">Link</dt>
-            <dd
-              className={`inline-flex items-center gap-2 text-sm font-medium ${
-                project.href ? 'text-text-primary' : 'text-text-tertiary'
-              }`}
-            >
-              {project.hrefLabel}
-              {project.href ? <ArrowUpRight size={15} aria-hidden="true" /> : null}
-            </dd>
-          </div>
-        </motion.dl>
-      </div>
-
-      <div className="order-1 flex md:order-3 md:col-span-4 md:justify-end">
+      <div className="order-1 flex md:order-2 md:col-span-6 md:justify-end">
         <motion.div
           layoutId={`project-frame-${project.id}`}
           className="ix-frame relative overflow-hidden bg-bg-elevated"
-          style={{ aspectRatio: project.ratio, width: frameWidth, borderRadius: 4, rotate: 0 }}
+          style={{ aspectRatio: project.ratio, width: frameWidth, borderRadius: 2, rotate: 0 }}
           transition={{ layout: TRAVEL, rotate: TRAVEL }}
         >
           <ProjectVisual project={project} eager small />
@@ -349,27 +267,25 @@ function IndexRow({ project, order, number, highlighted }) {
   );
 
   return (
-    <motion.li
-      layout="position"
+    <li
       data-row={project.id}
       className={`ix-row border-b border-line ${highlighted ? 'is-focus' : ''}`}
-      exit={{ opacity: 0, transition: { duration: 0.2 } }}
     >
       {project.href ? (
         <Link
           to={project.href}
-          className="block outline-offset-[-2px] md:px-4"
+          className="ar-row block outline-offset-[-2px] md:px-6"
           data-cursor="Open"
           aria-label={`${project.title}: ${project.hrefLabel}`}
         >
           {body}
         </Link>
       ) : (
-        <div className="md:px-4" data-cursor="In development">
+        <div className="md:px-6" data-cursor="In development">
           {body}
         </div>
       )}
-    </motion.li>
+    </li>
   );
 }
 
@@ -387,7 +303,7 @@ export function StatusTag({ project }) {
       }`}
     >
       {dev || live ? (
-        <span className={`h-1.5 w-1.5 rounded-full bg-signal ${dev ? 'studio-pulse' : ''}`} />
+        <span className="h-1.5 w-1.5 rounded-full bg-signal" />
       ) : null}
       {project.status}
     </span>

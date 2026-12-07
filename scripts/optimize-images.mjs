@@ -25,8 +25,8 @@ const JOBS = [
   ['Loodle Hero.png', 'loodle-hero', 1400],
   ['Loodle 2.png', 'loodle-2', 1000],
   ['AI playground/Virtual try-on.png', 'shyne-tryon', 1400],
-  ['Shyne.png', 'shyne-africa', 1000],
-  ['nuvotrain/workspace.png', 'nuvotrain', 1000],
+  ['Shyne.png', 'shyne-africa', 1400],
+  ['nuvotrain/workspace.png', 'nuvotrain', 1400],
   ['shove-hero.png', 'shove', 1000],
   ['Datewave Hero.png', 'datewave', 1000],
   ['Rivalens 1.png', 'rivalens', 1000],
@@ -36,7 +36,7 @@ const JOBS = [
   ['My Image.png', 'portrait', 1200],
 ];
 
-// Small versions for the floating gallery and project index, where cards
+// Small versions for the hero cards and project index, where cards
 // display at roughly 200-520px. Smaller bitmaps keep decode and GPU upload
 // cheap while the cards travel.
 const THUMBS = [
@@ -45,9 +45,8 @@ const THUMBS = [
   ['Moneylink 1.png', 'moneylink-1-sm', 560],
   ['Loodle Hero.png', 'loodle-hero-sm', 760],
   ['AI playground/Virtual try-on.png', 'shyne-tryon-sm', 820],
-  ['nuvotrain/workspace.png', 'nuvotrain-sm', 480],
-  ['shove-hero.png', 'shove-sm', 480],
-  ['Applyflow AI Research.png', 'applyflow-research-sm', 420],
+  ['nuvotrain/workspace.png', 'nuvotrain-sm', 820],
+  ['Shyne.png', 'shyne-africa-sm', 760],
 ];
 
 await mkdir(outDir, { recursive: true });

@@ -51,8 +51,31 @@ function PageTransition() {
   );
 }
 
+// The six main pages, reached from the navigation links.
+const MAIN_PATHS = ['/', '/work', '/about', '/capabilities', '/contact', '/labs'];
+
+// Conditional rendering for the main pages: a navigation link changes the
+// path, and exactly one of these conditions is true, so one page renders.
+// Keeping the page in the URL means back/forward, refresh and shared links
+// all still land on the right page.
+function MainPage({ path }) {
+  return (
+    <>
+      {path === '/' && <Home />}
+      {path === '/work' && <Work />}
+      {path === '/about' && <About />}
+      {path === '/capabilities' && <Capabilities />}
+      {path === '/contact' && <Contact />}
+      {path === '/labs' && <Experiments />}
+    </>
+  );
+}
+
 function AnimatedRoutes() {
   const location = useLocation();
+  // "/work/" and "/work" are the same page.
+  const path = location.pathname.replace(/\/+$/, '') || '/';
+  const isMainPage = MAIN_PATHS.includes(path);
 
   return (
     <motion.div
@@ -61,27 +84,28 @@ function AnimatedRoutes() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.45 }}
     >
-      <Routes location={location}>
-        <Route path="/" element={<Home />} />
-        <Route path="/work" element={<Work />} />
-        <Route path="/work/:slug" element={<WorkCaseStudy />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/capabilities" element={<Capabilities />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/labs" element={<Experiments />} />
-
-        {/* Previous AI routes now live under /work/:slug */}
-        <Route path="/case-study/applyflow" element={<Navigate to="/work/applyflow" replace />} />
-        <Route path="/ai-playground/adsight" element={<Navigate to="/work/adsight" replace />} />
-        <Route path="/ai-playground/applyflow" element={<Navigate to="/work/applyflow" replace />} />
-        <Route path="/ai-playground/nuvotrain" element={<Navigate to="/work/nuvotrain" replace />} />
-
-        <Route path="/case-study/shove-bet" element={<ShoveBetCaseStudy />} />
-        <Route path="/case-study/:slug" element={<CaseStudyDetail />} />
-        <Route path="/ai-playground/:slug" element={<ExperimentDetail />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      {isMainPage ? <MainPage path={path} /> : <DetailRoutes location={location} />}
     </motion.div>
+  );
+}
+
+// Project detail pages read their slug from the URL, so they stay on the router.
+function DetailRoutes({ location }) {
+  return (
+    <Routes location={location}>
+      <Route path="/work/:slug" element={<WorkCaseStudy />} />
+
+      {/* Previous AI routes now live under /work/:slug */}
+      <Route path="/case-study/applyflow" element={<Navigate to="/work/applyflow" replace />} />
+      <Route path="/ai-playground/adsight" element={<Navigate to="/work/adsight" replace />} />
+      <Route path="/ai-playground/applyflow" element={<Navigate to="/work/applyflow" replace />} />
+      <Route path="/ai-playground/nuvotrain" element={<Navigate to="/work/nuvotrain" replace />} />
+
+      <Route path="/case-study/shove-bet" element={<ShoveBetCaseStudy />} />
+      <Route path="/case-study/:slug" element={<CaseStudyDetail />} />
+      <Route path="/ai-playground/:slug" element={<ExperimentDetail />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
 

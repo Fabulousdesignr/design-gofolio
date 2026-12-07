@@ -48,7 +48,7 @@ function Curtain() {
         <span className="studio-label">Lagos, Nigeria</span>
       </div>
 
-      <div className="overflow-hidden">
+      <div className="-my-[0.2em] overflow-hidden py-[0.2em]">
         <motion.p
           className="font-display text-[13vw] font-bold leading-[0.88] tracking-[-0.06em] md:text-[9.5vw]"
           initial="hidden"
@@ -60,7 +60,7 @@ function Curtain() {
               key={i}
               className="inline-block"
               variants={{
-                hidden: { y: '110%' },
+                hidden: { y: '140%' },
                 show: { y: '0%', transition: { duration: 0.9, ease: EASE_OUT } },
               }}
             >

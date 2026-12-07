@@ -14,7 +14,7 @@ export default function Experiments() {
 
       <main className="flex-1 pt-36 pb-28">
         {/* Background glow */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-indigo-600/10 blur-[140px] rounded-full pointer-events-none -z-10" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(600px,100vw)] h-[350px] bg-indigo-600/10 blur-[140px] rounded-full pointer-events-none -z-10" />
 
         {/* Hero Section */}
         <section className="max-w-6xl mx-auto px-6 mb-16">

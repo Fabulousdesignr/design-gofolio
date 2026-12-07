@@ -37,18 +37,18 @@ export default function StudioContact() {
     >
       <div className="site-shell">
         <p className="studio-label flex items-center gap-2">
-          <span className="studio-pulse h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
           Available for remote opportunities, from Lagos, Nigeria
         </p>
 
         <h2
           id="contact-heading"
-          className="mt-8 font-display text-[clamp(3rem,9vw,9.5rem)] font-bold leading-[0.88] tracking-[-0.065em] text-text-primary"
+          className="mt-8 font-display text-[clamp(2.5rem,6.6vw,6.75rem)] font-bold leading-[0.98] tracking-[-0.055em] text-text-primary"
         >
           <SplitWords
-            text="Let's build something useful."
+            text="Let's build something impactful."
             render={(word) =>
-              word === 'useful.' ? (
+              word === 'impactful.' ? (
                 <span className="font-serif-accent text-signal">{word}</span>
               ) : (
                 word

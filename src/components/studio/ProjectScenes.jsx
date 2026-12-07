@@ -39,8 +39,7 @@ export default function ProjectScenes() {
           </h2>
         </div>
         <p className="max-w-sm text-sm leading-relaxed text-text-secondary">
-          Each project shows the problem, the product and my part in it. AI work first, then the
-          product design it grew from.
+          Four products, each showing the problem, the product and my part in it.
         </p>
       </div>
 
@@ -67,6 +66,7 @@ function Scene({ project, index, total, progress, stacked }) {
   const coverStart = Math.min(index / span, 0.999);
   const coverEnd = Math.min((index + 1) / span, 1);
   const isLast = index === total - 1;
+  const flip = index % 2 === 1;
 
   // Receding as the next scene covers this one.
   const scale = useTransform(progress, [coverStart, coverEnd], [1, isLast ? 1 : 0.9]);
@@ -88,9 +88,11 @@ function Scene({ project, index, total, progress, stacked }) {
     <Magnetic strength={0.2}>
       <Link
         to={project.href}
-        className="group inline-flex items-center gap-3 border border-line-strong px-5 py-3 text-sm font-medium text-text-primary transition-colors hover:border-transparent hover:bg-signal hover:text-paper-ink"
+        className="group inline-flex items-center gap-3 border border-line-strong px-5 py-3 text-sm font-medium text-text-primary transition-colors hover:border-transparent hover:bg-paper hover:text-paper-ink"
       >
-        {project.hrefLabel === 'Lab notes' ? 'Read the lab notes' : 'Read the case study'}
+        {project.hrefLabel === 'Case study'
+          ? 'Read the case study'
+          : `Read the ${project.hrefLabel.toLowerCase()}`}
         <ArrowUpRight
           size={15}
           aria-hidden="true"
@@ -116,36 +118,41 @@ function Scene({ project, index, total, progress, stacked }) {
       >
         <div className="site-shell grid h-full grid-cols-1 gap-10 py-14 md:grid-cols-12 md:items-center md:gap-10 md:py-20">
           {/* Copy */}
-          <div className="order-2 md:order-1 md:col-span-5">
+          <div className={`order-2 md:col-span-5 ${flip ? 'md:order-2' : 'md:order-1'}`}>
             <motion.div
               {...reveal}
               transition={{ duration: 0.9, ease: EASE_OUT }}
               className="flex flex-wrap items-center gap-x-4 gap-y-2"
             >
-              <span className="font-mono text-[11px] text-signal">
+              <span className="font-mono text-[11px] text-text-tertiary">
                 {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
               </span>
               <span className="studio-label">{project.category}</span>
               <StatusTag project={project} />
             </motion.div>
 
-            <h3
+            {/* Masked title reveal. The heading (always visible) watches the
+                viewport and drives the title; the title itself starts fully
+                clipped, so it can't be what the in-view check observes. */}
+            <motion.h3
               id={`scene-${project.id}`}
-              className="mt-6 overflow-hidden font-display text-[clamp(3rem,6.6vw,6.8rem)] font-bold leading-[0.9] tracking-[-0.06em] text-text-primary"
+              className="-mx-[0.12em] -mb-[0.26em] -mt-[0.18em] overflow-hidden px-[0.12em] pb-[0.26em] pt-[calc(1.5rem+0.18em)] font-display text-[clamp(2.75rem,5.4vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.05em] text-text-primary"
               aria-label={project.title}
+              initial="hidden"
+              whileInView="shown"
+              viewport={{ once: true, margin: '0px 0px -15% 0px' }}
             >
-              {/* One masked reveal per title keeps the motion-node count low. */}
               <motion.span
                 aria-hidden="true"
                 className="inline-block"
-                initial={{ y: '105%', rotate: 3 }}
-                whileInView={{ y: '0%', rotate: 0 }}
-                viewport={{ once: true, margin: '0px 0px -15% 0px' }}
-                transition={{ duration: 1.1, ease: EASE_OUT }}
+                variants={{
+                  hidden: { y: '140%', rotate: 3 },
+                  shown: { y: '0%', rotate: 0, transition: { duration: 1.1, ease: EASE_OUT } },
+                }}
               >
                 {project.title}
               </motion.span>
-            </h3>
+            </motion.h3>
 
             <motion.p
               {...reveal}
@@ -186,8 +193,8 @@ function Scene({ project, index, total, progress, stacked }) {
             </motion.div>
           </div>
 
-          {/* Visual: a colour field in the project's own tone, screen floating on it */}
-          <div className="order-1 md:order-2 md:col-span-7">
+          {/* Visual: a quiet panel with the screen resting on it. Sides alternate per project. */}
+          <div className={`order-1 md:col-span-7 ${flip ? 'md:order-1' : 'md:order-2'}`}>
             <SceneVisual project={project} imageY={stacked ? imageY : undefined} />
           </div>
         </div>
@@ -235,17 +242,16 @@ function SceneVisual({ project, imageY }) {
 
   return (
     <motion.div
-      className="scene-field flex h-[var(--field-h)] items-center justify-center [--field-h:min(56svh,400px)] md:[--field-h:min(68svh,620px)]"
-      style={{ backgroundColor: project.tint }}
+      className="scene-field flex h-[var(--field-h)] items-center justify-center border border-line bg-bg-alt [--field-h:min(56svh,400px)] md:[--field-h:min(68svh,620px)]"
       initial={reduce ? false : { clipPath: 'inset(18% 12% 18% 12%)' }}
       whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
       transition={{ duration: 1.3, ease: EASE_OUT }}
     >
-      <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.14em] text-black/55">
+      <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.14em] text-text-tertiary">
         {project.title}
       </span>
-      <span className="absolute bottom-4 right-4 font-mono text-[10px] uppercase tracking-[0.14em] text-black/55">
+      <span className="absolute bottom-4 right-4 font-mono text-[10px] uppercase tracking-[0.14em] text-text-tertiary">
         {project.status}
       </span>
       {body}

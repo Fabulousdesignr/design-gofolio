@@ -219,22 +219,22 @@ function Pillar({ pillar, index }) {
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
       transition={{ duration: 0.9, ease: EASE_OUT, delay: index * 0.12 }}
     >
-      <span className="font-mono text-[11px] text-signal">{pillar.n}</span>
+      <span className="font-mono text-[11px] text-text-tertiary">{pillar.n}</span>
       <h3 className="mt-4 text-2xl font-semibold tracking-[-0.035em] text-text-primary md:text-[1.75rem]">
         {pillar.title}
       </h3>
       <p className="mt-3 text-sm leading-relaxed text-text-secondary">{pillar.line}</p>
       <ul className="mt-7 border-t border-line">
         {pillar.items.map((item) => (
-          <li key={item.name} className="group relative overflow-hidden border-b border-line py-4">
+          <li key={item.name} className="group relative overflow-hidden border-b border-line px-5 py-4">
             <span
               aria-hidden="true"
-              className="absolute inset-0 origin-left scale-x-0 bg-signal transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+              className="absolute inset-0 origin-left scale-x-0 bg-bg-alt transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
             />
-            <span className="relative block text-[15px] font-medium text-text-primary transition-colors duration-300 group-hover:text-paper-ink">
+            <span className="relative block text-[15px] font-medium text-text-primary">
               {item.name}
             </span>
-            <span className="relative mt-1 block text-xs text-text-tertiary transition-colors duration-300 group-hover:text-paper-ink/70">
+            <span className="relative mt-1 block text-xs text-text-tertiary transition-colors duration-300 group-hover:text-text-secondary">
               {item.note}
             </span>
           </li>

@@ -1,109 +1,66 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import { ambientShots, featuredProjects } from '../../data/featured';
+import { featuredProjects } from '../../data/featured';
 import { EASE_OUT, TRAVEL } from '../../lib/motion';
 import ProjectVisual from './ProjectVisual';
 
 // ── Composition ──────────────────────────────────────────────────────────
-// Positions are % of the stage; widths are viewport-relative so the
-// composition keeps its shape across screen sizes. depth 0 = far, 1 = near.
-// Near cards are larger, move more with the mouse and sit in front.
-// Widths take the smaller of a vw and a vh value, so short laptop screens get
-// a proportionally smaller composition instead of cards colliding with the copy.
+// Two cards, placed like objects in an exhibition: a larger piece low on the
+// left and a smaller one high on the right, with the headline centred between
+// them. Clicking either opens the index of all four featured projects.
+//
+// Positions are % of the stage. Widths take the smaller of a vw and a vh
+// value so short laptop screens get a proportionally smaller composition.
+// depth 0 = far, 1 = near: near cards are larger and respond more to the mouse.
+const HERO_IDS = ['applyflow', 'nuvotrain'];
+
 const DESKTOP_SLOTS = {
-  bizdecode: {
-    left: '4.5%',
-    top: '13%',
-    width: 'clamp(170px, min(17vw, 25vh), 330px)',
-    depth: 0.7,
-    rot: -4,
-    z: 18,
-  },
-  loodle: {
-    left: '29%',
-    top: '10%',
-    width: 'clamp(150px, min(14.5vw, 22vh), 290px)',
-    depth: 0.45,
-    rot: 4.5,
-    z: 14,
-  },
   applyflow: {
-    left: '49%',
-    top: '12%',
-    width: 'clamp(280px, min(26vw, 41vh), 520px)',
-    depth: 1,
-    rot: -2.5,
-    z: 30,
-  },
-  adsight: {
-    left: '79.5%',
-    top: '17%',
-    width: 'clamp(150px, min(15vw, 23vh), 290px)',
-    depth: 0.65,
-    rot: 4,
-    z: 24,
-  },
-  shyne: {
-    left: '64%',
-    top: '49%',
-    width: 'clamp(220px, min(21vw, 33vh), 420px)',
+    left: '4%',
+    top: '47%',
+    width: 'clamp(220px, min(23vw, 36vh), 440px)',
     depth: 0.9,
-    rot: 2,
-    z: 28,
+    rot: -3,
   },
-  moneylink: {
-    left: '87.5%',
-    top: '56%',
-    width: 'clamp(120px, min(10.5vw, 16vh), 210px)',
-    depth: 0.55,
-    rot: -5.5,
-    z: 22,
+  nuvotrain: {
+    left: '75%',
+    top: '15%',
+    width: 'clamp(190px, min(19vw, 30vh), 370px)',
+    depth: 0.6,
+    rot: 2.5,
   },
 };
 
-// Mobile and portrait tablet: a looser two-column collage so every card keeps
-// its label visible. Widths are capped by height so tablets scale down too.
+// Mobile and portrait tablet: the two cards stagger above the headline.
 const MOBILE_SLOTS = {
-  bizdecode: { left: '3%', top: '11%', width: 'min(40vw, 18.5svh)', depth: 0.7, rot: -5, z: 24 },
-  applyflow: { left: '41%', top: '8%', width: 'min(56vw, 26svh)', depth: 1, rot: 3, z: 30 },
-  shyne: { left: '2%', top: '45%', width: 'min(50vw, 23svh)', depth: 0.9, rot: 2, z: 32 },
-  moneylink: { left: '61%', top: '43%', width: 'min(30vw, 14svh)', depth: 0.6, rot: -6, z: 34 },
-  loodle: { left: '6%', top: '76%', width: 'min(40vw, 18.5svh)', depth: 0.45, rot: -3, z: 22 },
-  adsight: { left: '55%', top: '73%', width: 'min(34vw, 16svh)', depth: 0.5, rot: 4, z: 20 },
+  applyflow: { left: '4%', top: '7%', width: 'min(60vw, 28svh)', depth: 0.9, rot: -3 },
+  nuvotrain: { left: '44%', top: '58%', width: 'min(50vw, 24svh)', depth: 0.6, rot: 2.5 },
 };
 
-// Background screens for depth (desktop only, decorative).
-const AMBIENT_SLOTS = {
-  'amb-nuvotrain': { left: '1.5%', top: '49%', width: '8.5vw', depth: 0.18, rot: -6, z: 6 },
-  'amb-shove': { left: '95%', top: '66%', width: '11vw', depth: 0.25, rot: 7, z: 6 },
-  'amb-research': { left: '34%', top: '34%', width: '7vw', depth: 0.15, rot: 8, z: 4 },
-};
-
-// Each card drifts on its own loop so the stage never moves in lockstep.
+// Each card drifts on its own slow loop, a few pixels at most.
 function drift(i, depth) {
-  const amp = 4 + depth * 8;
+  const amp = 3 + depth * 4;
   return {
-    '--fx': `${(i % 2 ? -1 : 1) * amp * 0.6}px`,
+    '--fx': `${(i % 2 ? -1 : 1) * amp * 0.5}px`,
     '--fy': `${amp}px`,
-    '--fr': `${(i % 3 === 0 ? -1 : 1) * (0.5 + depth * 0.6)}deg`,
-    '--fd': `${8 + ((i * 1.7) % 5)}s`,
-    '--fdelay': `${-i * 1.3}s`,
+    '--fr': `${(i % 2 ? -1 : 1) * (0.3 + depth * 0.3)}deg`,
+    '--fd': `${11 + i * 2}s`,
+    '--fdelay': `${-i * 3}s`,
   };
 }
 
 let hasEntered = false; // the entrance plays once per page load, not on every return
 
 export default function FloatingGallery({ open, onOpen, ready, desktop, parallax }) {
-  const [hovered, setHovered] = useState(null);
   const [settling, setSettling] = useState(false);
   const [entered] = useState(() => hasEntered);
   const timer = useRef(null);
 
-  // Pointer position in [-1, 1], smoothed. One listener drives every card.
+  // Pointer position in [-1, 1], smoothed. One listener drives both cards.
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
-  const mx = useSpring(rawX, { stiffness: 50, damping: 18, mass: 0.8 });
-  const my = useSpring(rawY, { stiffness: 50, damping: 18, mass: 0.8 });
+  const mx = useSpring(rawX, { stiffness: 40, damping: 20, mass: 0.9 });
+  const my = useSpring(rawY, { stiffness: 40, damping: 20, mass: 0.9 });
 
   useEffect(() => {
     if (!parallax || open) return undefined;
@@ -121,20 +78,16 @@ export default function FloatingGallery({ open, onOpen, ready, desktop, parallax
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  // Card states reset when the index closes.
+  // Card state resets when the index closes.
   const [lastOpen, setLastOpen] = useState(open);
   if (lastOpen !== open) {
     setLastOpen(open);
-    if (!open) {
-      setSettling(false);
-      setHovered(null);
-    }
+    if (!open) setSettling(false);
   }
 
   const handleOpen = (id, event) => {
     if (open || settling) return;
-    // Let every card ease back to rest before the composition reorganises,
-    // so the travel starts from a calm, readable position.
+    // Let the cards ease back to rest before they travel into the index.
     setSettling(true);
     rawX.set(0);
     rawY.set(0);
@@ -145,34 +98,15 @@ export default function FloatingGallery({ open, onOpen, ready, desktop, parallax
   };
 
   const slots = desktop ? DESKTOP_SLOTS : MOBILE_SLOTS;
+  const cards = HERO_IDS.map((id) => featuredProjects.find((p) => p.id === id)).filter(Boolean);
 
   return (
-    <div
-      className={`fg-stage ${hovered ? 'has-hover' : ''} ${settling ? 'is-settling' : ''}`}
-      onPointerLeave={() => setHovered(null)}
-    >
-      {desktop
-        ? ambientShots
-            .filter((shot) => AMBIENT_SLOTS[shot.id])
-            .map((shot, i) => (
-              <AmbientCard
-                key={shot.id}
-                shot={shot}
-                slot={AMBIENT_SLOTS[shot.id]}
-                index={i}
-                mx={mx}
-                my={my}
-                open={open}
-                ready={ready}
-                entered={entered}
-              />
-            ))
-        : null}
-
-      {featuredProjects.map((project, i) => (
+    <div className={`fg-stage ${settling ? 'is-settling' : ''}`}>
+      {cards.map((project, i) => (
         <FloatingCard
           key={project.id}
           project={project}
+          number={featuredProjects.indexOf(project) + 1}
           slot={slots[project.id]}
           index={i}
           mx={mx}
@@ -180,8 +114,6 @@ export default function FloatingGallery({ open, onOpen, ready, desktop, parallax
           open={open}
           ready={ready}
           entered={entered}
-          hovered={hovered === project.id}
-          onHover={setHovered}
           onOpen={handleOpen}
           parallax={parallax}
         />
@@ -192,54 +124,37 @@ export default function FloatingGallery({ open, onOpen, ready, desktop, parallax
 
 function useDepthMotion(mx, my, depth) {
   return {
-    x: useTransform(mx, (v) => v * depth * -38),
-    y: useTransform(my, (v) => v * depth * -26),
-    rotateY: useTransform(mx, (v) => v * depth * 9),
-    rotateX: useTransform(my, (v) => v * depth * -7),
+    x: useTransform(mx, (v) => v * depth * -20),
+    y: useTransform(my, (v) => v * depth * -14),
+    rotateY: useTransform(mx, (v) => v * depth * 5),
+    rotateX: useTransform(my, (v) => v * depth * -4),
   };
 }
 
-function entrance(entered, ready, depth, i, base = 0.15) {
-  if (entered) return { initial: false, animate: { opacity: 1, y: 0, scale: 1 } };
+function entrance(entered, ready, i) {
+  if (entered) return { initial: false, animate: { opacity: 1, y: 0 } };
   return {
-    initial: { opacity: 0, y: 90 + depth * 120, scale: 0.82 },
-    animate: ready ? { opacity: 1, y: 0, scale: 1 } : undefined,
-    transition: { duration: 1.4, ease: EASE_OUT, delay: base + i * 0.09 + (1 - depth) * 0.25 },
+    initial: { opacity: 0, y: 60 },
+    animate: ready ? { opacity: 1, y: 0 } : undefined,
+    transition: { duration: 1.4, ease: EASE_OUT, delay: 0.5 + i * 0.18 },
   };
 }
 
-function FloatingCard({
-  project,
-  slot,
-  index,
-  mx,
-  my,
-  open,
-  ready,
-  entered,
-  hovered,
-  onHover,
-  onOpen,
-  parallax,
-}) {
+function FloatingCard({ project, number, slot, index, mx, my, open, ready, entered, onOpen, parallax }) {
   const depthMotion = useDepthMotion(mx, my, slot.depth);
-  const shade = Math.max(0, (1 - slot.depth) * 0.45);
 
   return (
     <motion.div
-      className={`fg-slot ${hovered ? 'is-hover' : ''}`}
-      style={{ left: slot.left, top: slot.top, width: slot.width, zIndex: hovered ? 60 : slot.z }}
-      {...entrance(entered, ready, slot.depth, index)}
+      className="fg-slot"
+      style={{ left: slot.left, top: slot.top, width: slot.width, zIndex: 20 + index }}
+      {...entrance(entered, ready, index)}
     >
-      <motion.div style={parallax ? { ...depthMotion, transformPerspective: 1200 } : undefined}>
+      <motion.div style={parallax ? { ...depthMotion, transformPerspective: 1400 } : undefined}>
         <div className="fg-float" style={drift(index, slot.depth)}>
           <button
             type="button"
             className="fg-card"
             onClick={(event) => onOpen(project.id, event)}
-            onPointerEnter={() => onHover(project.id)}
-            onFocus={() => onHover(project.id)}
-            onBlur={() => onHover(null)}
             data-cursor="Explore"
             aria-label={`${project.title}, ${project.category}. Open the project index`}
             tabIndex={open ? -1 : 0}
@@ -250,7 +165,7 @@ function FloatingCard({
               transition={{ duration: 0.35 }}
               aria-hidden="true"
             >
-              <span className="text-signal">{String(index + 1).padStart(2, '0')}</span>
+              <span>{String(number).padStart(2, '0')}</span>
               <strong>{project.title}</strong>
             </motion.span>
 
@@ -259,51 +174,20 @@ function FloatingCard({
               <motion.span
                 layoutId={`project-frame-${project.id}`}
                 className="fg-frame block"
-                style={{ aspectRatio: project.ratio, rotate: slot.rot, borderRadius: 4 }}
+                style={{ aspectRatio: project.ratio, rotate: slot.rot, borderRadius: 2 }}
                 transition={{ layout: TRAVEL, rotate: TRAVEL }}
               >
                 <ProjectVisual project={project} eager small />
-                <span className="fg-shade" style={{ '--shade': shade }} />
               </motion.span>
             ) : (
               <span className="block" style={{ aspectRatio: project.ratio }} />
             )}
 
-            <span className="fg-meta mt-2.5 block" aria-hidden="true">
+            <span className="fg-meta mt-3 block" aria-hidden="true">
               <span className="studio-label">{project.category}</span>
             </span>
           </button>
         </div>
-      </motion.div>
-    </motion.div>
-  );
-}
-
-function AmbientCard({ shot, slot, index, mx, my, open, ready, entered }) {
-  const depthMotion = useDepthMotion(mx, my, slot.depth);
-
-  return (
-    <motion.div
-      className="fg-slot fg-ambient pointer-events-none"
-      style={{ left: slot.left, top: slot.top, width: slot.width, zIndex: slot.z }}
-      aria-hidden="true"
-      {...entrance(entered, ready, slot.depth, index, 0.5)}
-    >
-      <motion.div style={depthMotion}>
-        <motion.div
-          animate={{ opacity: open ? 0 : 1, scale: open ? 0.7 : 1 }}
-          transition={{ duration: 0.6, ease: EASE_OUT }}
-        >
-          <div className="fg-float" style={drift(index + 7, slot.depth)}>
-            <div
-              className="fg-frame"
-              style={{ aspectRatio: shot.ratio, rotate: `${slot.rot}deg`, borderRadius: 3 }}
-            >
-              <img src={shot.image} alt="" loading="lazy" decoding="async" draggable="false" />
-              <span className="fg-shade" style={{ '--shade': 0.62 }} />
-            </div>
-          </div>
-        </motion.div>
       </motion.div>
     </motion.div>
   );

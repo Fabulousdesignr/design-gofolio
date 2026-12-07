@@ -21,8 +21,14 @@ export default function SplitWords({
     hidden: {},
     show: { transition: { staggerChildren: stagger, delayChildren: delay } },
   };
+  // Each word's mask extends past the tight line box so ascenders and
+  // descenders (g, y, p) are never clipped; negative margins keep the line
+  // spacing unchanged. Hidden words start far enough down to clear it.
+  // The mask extends sideways too: with tight tracking, letters like "s" and
+  // "f" reach past their box. The side padding is cancelled by margins, so
+  // word spacing is exactly as before.
   const word = {
-    hidden: { y: '108%', rotate: 4 },
+    hidden: { y: '140%', rotate: 4 },
     show: { y: '0%', rotate: 0, transition: { duration: 1.05, ease: EASE_OUT } },
   };
 
@@ -42,8 +48,8 @@ export default function SplitWords({
         <span
           key={`${w}-${i}`}
           aria-hidden="true"
-          className="inline-block overflow-hidden pb-[0.08em] align-bottom"
-          style={{ marginRight: i < words.length - 1 ? '0.24em' : 0 }}
+          className="-mb-[0.26em] -ml-[0.12em] -mt-[0.18em] inline-block overflow-hidden pb-[0.26em] pl-[0.12em] pr-[0.12em] pt-[0.18em] align-bottom"
+          style={{ marginRight: i < words.length - 1 ? '0.12em' : '-0.12em' }}
         >
           <motion.span
             variants={word}

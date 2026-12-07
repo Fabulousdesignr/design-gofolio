@@ -41,11 +41,11 @@ export default function StudioHero({ open, onOpen }) {
     <section
       ref={ref}
       aria-label="Introduction"
-      className="relative overflow-hidden lg:h-[100svh] lg:min-h-[700px]"
+      className="relative overflow-hidden pt-16 md:pt-20 lg:h-[100svh] lg:min-h-[700px] lg:pt-0"
     >
       {/* Gallery stage: a fixed-height collage on mobile, the full viewport on desktop. */}
       <motion.div
-        className="relative h-[64svh] min-h-[430px] md:mx-auto md:h-[58svh] md:max-w-[680px] lg:absolute lg:inset-0 lg:mx-0 lg:h-auto lg:max-w-none"
+        className="relative h-[52svh] min-h-[360px] md:mx-auto md:h-[50svh] md:max-w-[680px] lg:absolute lg:inset-0 lg:mx-0 lg:h-auto lg:max-w-none"
         style={desktop && !reduce ? { scale: stageScale, opacity: stageOpacity } : undefined}
       >
         <FloatingGallery
@@ -59,22 +59,25 @@ export default function StudioHero({ open, onOpen }) {
 
       {/* The copy steps back while the cards travel into the index, and returns after. */}
       <motion.div
-        className="pointer-events-none relative z-40 lg:absolute lg:inset-x-0 lg:bottom-0"
+        className="pointer-events-none relative z-40 lg:absolute lg:inset-0 lg:flex lg:flex-col"
         initial={false}
         animate={{ opacity: open ? 0 : 1 }}
         transition={{ duration: open ? 0.3 : 0.6, delay: open ? 0 : 0.55 }}
       >
-        <div className="site-shell pb-12 lg:pb-[6vh]">
+        {/* Centred at eye level: the space between the navbar and the meta row. */}
+        <div className="site-shell flex flex-col items-center pb-10 pt-8 text-center lg:flex-1 lg:justify-center lg:pb-[4vh] lg:pt-[12vh]">
           <motion.p
-            className="studio-label flex flex-wrap items-center gap-x-3 gap-y-1"
+            className="studio-label flex flex-col items-center justify-center gap-x-3 gap-y-1.5 md:flex-row"
             {...rise(0.15)}
           >
             <span className="text-text-primary">{site.name}</span>
-            <span aria-hidden="true">/</span>
+            <span aria-hidden="true" className="hidden md:inline">
+              /
+            </span>
             <span>Product designer &amp; AI product engineer</span>
           </motion.p>
 
-          <h1 className="mt-5 max-w-[13ch] font-display text-[clamp(2.7rem,5.4vw,6rem)] lg:text-[clamp(2.7rem,min(5.4vw,8.6vh),6rem)] font-bold leading-[0.93] tracking-[-0.055em] text-text-primary md:max-w-[11.5ch]">
+          <h1 className="mt-5 max-w-[12ch] font-display text-[clamp(2.7rem,6.4vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.055em] text-text-primary lg:text-[clamp(2.7rem,min(5.2vw,8.4vh),6rem)]">
             <SplitWords
               text="I design and build AI-powered products."
               play={done}
@@ -89,9 +92,9 @@ export default function StudioHero({ open, onOpen }) {
             />
           </h1>
 
-          <div className="mt-7 grid gap-8 md:grid-cols-[minmax(0,26rem)_auto] md:items-end md:gap-12">
+          <div className="mt-6 flex flex-col items-center gap-7">
             <motion.p
-              className="text-[15px] leading-relaxed text-text-secondary md:text-base"
+              className="max-w-[28rem] text-[15px] leading-relaxed text-text-secondary md:text-base"
               {...rise(0.7)}
             >
               I combine product thinking, design, and emerging AI technologies to turn complex
@@ -99,7 +102,7 @@ export default function StudioHero({ open, onOpen }) {
             </motion.p>
 
             <motion.div
-              className="pointer-events-auto flex flex-wrap items-center gap-3"
+              className="pointer-events-auto flex flex-wrap items-center justify-center gap-3"
               {...rise(0.85)}
             >
               <Magnetic>
@@ -130,23 +133,37 @@ export default function StudioHero({ open, onOpen }) {
                 </button>
               </Magnetic>
             </motion.div>
-          </div>
 
+            {/* Desktop hint, directly under the actions. */}
+            <motion.span
+              className="studio-label hidden lg:block"
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={done ? { opacity: 1 } : undefined}
+              transition={{ delay: 1.4, duration: 0.8 }}
+            >
+              Or click either project to see all four
+            </motion.span>
+          </div>
+        </div>
+
+        {/* Meta row: availability, location and profiles along the bottom edge. */}
+        <div className="site-shell w-full pb-12 lg:pb-[5vh]">
           <motion.div
-            className="pointer-events-auto mt-9 flex flex-col gap-4 border-t border-line pt-5 text-[13px] md:flex-row md:items-center md:justify-between"
+            className="pointer-events-auto flex flex-col items-center gap-4 border-t border-line pt-5 text-[13px] md:flex-row md:justify-between"
             {...rise(1)}
           >
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-text-secondary">
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-text-secondary">
               <span className="inline-flex items-center gap-2">
                 <span
-                  className="studio-pulse h-1.5 w-1.5 rounded-full bg-signal"
+                  className="h-1.5 w-1.5 rounded-full bg-signal"
                   aria-hidden="true"
                 />
                 Available for remote opportunities
               </span>
               <span className="text-text-tertiary">Lagos, Nigeria</span>
             </div>
-            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
               {PROFILES.map((p) => (
                 <li key={p.label}>
                   <a
@@ -169,17 +186,6 @@ export default function StudioHero({ open, onOpen }) {
         </div>
       </motion.div>
 
-      {/* Desktop hint + scroll cue, bottom right */}
-      <motion.div
-        className="pointer-events-none absolute bottom-[6vh] right-[4vw] z-30 hidden flex-col items-end gap-4 lg:flex"
-        initial={{ opacity: 0 }}
-        animate={done ? { opacity: open ? 0 : 1 } : undefined}
-        transition={{ delay: done && !open ? 1.4 : 0, duration: 0.8 }}
-        aria-hidden="true"
-      >
-        <span className="studio-label">Click any card to reorganise</span>
-        <span className="studio-scroll-cue" />
-      </motion.div>
     </section>
   );
 }
