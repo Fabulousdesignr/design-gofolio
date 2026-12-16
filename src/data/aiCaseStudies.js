@@ -592,7 +592,7 @@ const MAX_ATTEMPTS_PER_MODEL = 3;`,
       'An invitation-only workspace for evaluating what AI models generate, with rules enforced in the database.',
     summary:
       'A task-based evaluation platform with six model responses per task, quality and aesthetics scoring, deadlines, contributor access and admin operations.',
-    status: 'Live  /  invitation-only beta',
+    status: 'Closed beta preparation  /  invitation-only',
     year: '2026',
     role: 'Product design, database design, frontend architecture',
     stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'RLS', 'Edge Functions'],

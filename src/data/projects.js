@@ -62,18 +62,18 @@ export const projects = [
     categories: ['ai-product'],
     tier: 'flagship',
     tagline:
-      'An evaluation workspace for AI-generated output, with task workflows, contributor access and administrative controls.',
+      'A contributor platform modelled on AI training marketplaces, where contributors claim, complete and submit evaluation tasks.',
     description:
       'Evaluators preview six AI-generated responses, score quality and aesthetics against deadlines, and submit evidence. Admins manage tasks, invitations, rework and audit history.',
-    role: 'Product design  /  Database design  /  Frontend architecture',
-    stack: ['TypeScript', 'Supabase', 'PostgreSQL', 'RLS'],
+    role: 'Product design  /  Database design  /  Full-stack build',
+    stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'RLS'],
     tags: ['AI Evaluation', 'Full-Stack', 'Infrastructure'],
     image: '/images/nuvotrain/workspace.png',
     links: {
       caseStudy: '/work/nuvotrain',
       live: 'https://nuvotrain.vercel.app',
     },
-    status: 'Live',
+    status: 'Closed beta prep',
     featured: true,
   },
 
@@ -274,22 +274,22 @@ export const projects = [
   // ─── Websites & e-commerce ────────────────────────────────────────────────
   {
     id: 'shyne',
-    title: 'Shyne Africa',
-    categoryLabel: 'Website Design / Digital Experience',
+    title: 'Shyne',
+    categoryLabel: 'AI Platform / Creative Infrastructure',
     categories: ['web'],
     tier: 'secondary',
     tagline:
-      'Website design and digital presence for an infrastructure brand serving African creative academies and their students.',
+      'An AI-powered portfolio platform for African creatives, later extended into Shyne OS, a platform for creative academies.',
     description:
-      'Visual direction, information architecture and responsive website design for Shyne Africa — a platform built for creative institutions and learners across Africa.',
-    role: 'Website design  /  Visual design  /  Information architecture',
-    stack: ['Web Design', 'Visual Design', 'Responsive Web'],
+      'As co-founder I own product strategy and the roadmap, ran competitive research and user interviews to shape the MVP, designed AI-assisted onboarding and portfolio creation, and built a design system across a 38-screen MVP.',
+    role: 'Co-founder  /  Product strategy  /  Product & engineering',
+    stack: ['Product strategy', 'Design system', 'AI workflows'],
     tags: ['Web', 'Brand', 'Africa'],
     image: '/images/Shyne.png',
     links: {
       live: 'https://shyne.africa',
     },
-    status: 'Live',
+    status: 'MVP',
     featured: false,
   },
   {

@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import ProjectLink from './ProjectLink';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { featuredProjects } from '../../data/featured';
@@ -86,19 +86,17 @@ function Scene({ project, index, total, progress, stacked }) {
 
   const cta = project.href ? (
     <Magnetic strength={0.2}>
-      <Link
-        to={project.href}
+      <ProjectLink
+        project={project}
         className="group inline-flex items-center gap-3 border border-line-strong px-5 py-3 text-sm font-medium text-text-primary transition-colors hover:border-transparent hover:bg-paper hover:text-paper-ink"
       >
-        {project.hrefLabel === 'Case study'
-          ? 'Read the case study'
-          : `Read the ${project.hrefLabel.toLowerCase()}`}
+        {project.cta}
         <ArrowUpRight
           size={15}
           aria-hidden="true"
           className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
         />
-      </Link>
+      </ProjectLink>
     </Magnetic>
   ) : (
     <p className="inline-flex items-center gap-3 border border-dashed border-line-strong px-5 py-3 text-sm text-text-tertiary">
@@ -227,15 +225,15 @@ function SceneVisual({ project, imageY }) {
   );
 
   const body = project.href ? (
-    <Link
-      to={project.href}
+    <ProjectLink
+      project={project}
       data-cursor={project.hrefLabel}
       tabIndex={-1}
       aria-hidden="true"
       className="block"
     >
       {inner}
-    </Link>
+    </ProjectLink>
   ) : (
     inner
   );

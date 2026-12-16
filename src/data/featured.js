@@ -5,6 +5,7 @@
 //
 // `ratio` is shared by the hero cards and the index so a card keeps its shape
 // while it travels between the two layouts.
+// `external` marks an href that leaves the site; `cta` is the scene button label.
 // `thumb` is the small image for hero and index cards; `image` is for the
 // large scroll scenes.
 
@@ -31,19 +32,22 @@ export const featuredProjects = [
   {
     id: 'shyne',
     title: 'Shyne',
-    category: 'Creative infrastructure / AI',
-    status: 'Live',
+    category: 'AI platform / Creative infrastructure',
+    status: 'MVP',
     description:
-      'Digital infrastructure for African creative academies and their students, with AI-powered experiences such as a virtual try-on studio that turns an uploaded garment into a realistic model preview.',
-    contribution: 'Website design / Information architecture / AI UX',
-    stack: ['Responsive web', 'Lovable', 'AI Vision'],
-    stackLabel: 'Built with',
+      'An AI-powered portfolio platform for African creatives, later extended into Shyne OS: a platform for creative academies, with student onboarding, portfolio management and ranking dashboards.',
+    contribution:
+      'Co-founder, product & engineering: product strategy, research, AI-assisted onboarding and a design system across a 38-screen MVP',
+    stack: ['Cursor', 'Claude', 'Gemini', 'ChatGPT'],
+    stackLabel: 'AI tools',
     image: `${OPT}/shyne-africa.webp`,
     thumb: `${OPT}/shyne-africa-sm.webp`,
     alt: 'Shyne website: launch a professional portfolio, CV or resume website in minutes',
     ratio: '4 / 3',
-    href: '/ai-playground/shyne-virtual-try-on',
-    hrefLabel: 'Virtual try-on notes',
+    href: 'https://shyne.africa',
+    external: true,
+    hrefLabel: 'Visit Shyne',
+    cta: 'Visit Shyne',
   },
   {
     id: 'applyflow',
@@ -61,23 +65,27 @@ export const featuredProjects = [
     ratio: '3 / 2',
     href: '/work/applyflow',
     hrefLabel: 'Case study',
+    cta: 'Read the case study',
   },
   {
     id: 'nuvotrain',
     title: 'Nuvotrain',
-    category: 'AI infrastructure / Full-stack',
-    status: 'Live',
+    category: 'AI training & evaluation / Full-stack',
+    status: 'Closed beta prep',
+    inDevelopment: true,
     description:
-      'An evaluation workspace for AI-generated output. Evaluators score quality and aesthetics across six AI responses per task, while admins manage invitations, deadlines, rework and audit history.',
-    contribution: 'Product design / Database design / Frontend architecture',
-    stack: ['TypeScript', 'Supabase', 'PostgreSQL', 'RLS'],
+      'A contributor platform modelled on AI training marketplaces, where contributors claim, complete and submit evaluation tasks. In active development and testing, heading into a closed beta.',
+    contribution:
+      'Database design, authentication, role-based access and row-level security, contributor and admin workflows',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
     stackLabel: 'Stack',
     image: `${OPT}/nuvotrain.webp`,
     thumb: `${OPT}/nuvotrain-sm.webp`,
-    alt: 'Nuvotrain evaluation workspace scoring six AI responses',
+    alt: 'Nuvotrain contributor workspace scoring AI responses',
     ratio: '8 / 5',
     href: '/work/nuvotrain',
     hrefLabel: 'Case study',
+    cta: 'Read the case study',
   },
 ];
 

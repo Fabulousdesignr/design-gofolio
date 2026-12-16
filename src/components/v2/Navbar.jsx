@@ -5,6 +5,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { EASE_OUT } from '../../lib/motion';
 import { site } from '../../data/site';
 import { useContactModal } from '../../context/ContactModalContext';
+import GitHubMark from '../studio/GitHubMark';
 
 const NAV = [
   { label: 'Home', to: '/' },
@@ -119,25 +120,48 @@ export default function Navbar({ transparentAtTop = false }) {
                 )}
               </NavLink>
             ))}
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 border border-line-strong px-4 py-2 text-[12px] font-medium text-text-primary transition-colors hover:border-signal-border hover:text-signal"
-            >
-              Contact
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </Link>
+            <div className="flex items-center gap-2">
+              <a
+                href={site.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile (opens in a new tab)"
+                className="inline-flex items-center gap-2 border border-line-strong px-3 py-2 text-[12px] font-medium text-text-primary transition-colors hover:border-text-primary lg:px-4"
+              >
+                <GitHubMark size={14} />
+                <span className="hidden lg:inline">GitHub</span>
+              </a>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 border border-line-strong px-4 py-2 text-[12px] font-medium text-text-primary transition-colors hover:border-signal-border hover:text-signal"
+              >
+                Contact
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </Link>
+            </div>
           </nav>
 
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-10 w-10 items-center justify-center border border-line text-text-primary md:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-          >
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          <div className="flex items-center gap-2 md:hidden">
+            <a
+              href={site.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile (opens in a new tab)"
+              className="inline-flex h-10 w-10 items-center justify-center border border-line text-text-primary"
+            >
+              <GitHubMark size={17} />
+            </a>
+            <button
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              className="inline-flex h-10 w-10 items-center justify-center border border-line text-text-primary"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+            >
+              {open ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </div>
       </motion.header>
 
@@ -145,7 +169,7 @@ export default function Navbar({ transparentAtTop = false }) {
         {open ? (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-line bg-bg-primary md:hidden"
+            className="fixed inset-x-0 bottom-0 top-16 z-[60] overflow-y-auto border-t border-line bg-bg-primary md:hidden"
             initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
             animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
             exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
@@ -204,15 +228,17 @@ export default function Navbar({ transparentAtTop = false }) {
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </button>
 
+                <a
+                  href={site.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 flex w-full items-center justify-center gap-2 border border-line-strong px-5 py-3.5 text-sm font-semibold text-text-primary"
+                >
+                  <GitHubMark size={16} />
+                  View my GitHub
+                </a>
+
                 <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-text-secondary">
-                  <a
-                    href={site.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-text-primary"
-                  >
-                    GitHub
-                  </a>
                   <a
                     href={site.links.linkedin}
                     target="_blank"

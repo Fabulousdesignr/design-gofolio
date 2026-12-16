@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import ProjectLink from './ProjectLink';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, X } from 'lucide-react';
 import { featuredProjects } from '../../data/featured';
@@ -272,14 +273,14 @@ function IndexRow({ project, order, number, highlighted }) {
       className={`ix-row border-b border-line ${highlighted ? 'is-focus' : ''}`}
     >
       {project.href ? (
-        <Link
-          to={project.href}
+        <ProjectLink
+          project={project}
           className="ar-row block outline-offset-[-2px] md:px-6"
-          data-cursor="Open"
-          aria-label={`${project.title}: ${project.hrefLabel}`}
+          data-cursor={project.external ? 'Visit' : 'Open'}
+          aria-label={`${project.title}: ${project.hrefLabel}${project.external ? ' (opens in a new tab)' : ''}`}
         >
           {body}
-        </Link>
+        </ProjectLink>
       ) : (
         <div className="md:px-6" data-cursor="In development">
           {body}

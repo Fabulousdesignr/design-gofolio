@@ -8,6 +8,7 @@ import { useIntro } from '../../context/IntroContext';
 import { FINE_POINTER, GALLERY_WIDE, useMediaQuery } from '../../hooks/useMediaQuery';
 import { EASE_OUT } from '../../lib/motion';
 import FloatingGallery from './FloatingGallery';
+import GitHubMark from './GitHubMark';
 import Magnetic from './Magnetic';
 import SplitWords from './SplitWords';
 
@@ -131,6 +132,17 @@ export default function StudioHero({ open, onOpen }) {
                   Start a conversation
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </button>
+              </Magnetic>
+              <Magnetic strength={0.22}>
+                <a
+                  href={site.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 border border-line-strong bg-bg-primary/40 px-5 py-3.5 text-sm font-medium text-text-primary backdrop-blur-sm transition-colors hover:border-text-primary"
+                >
+                  <GitHubMark size={16} />
+                  View my GitHub
+                </a>
               </Magnetic>
             </motion.div>
 

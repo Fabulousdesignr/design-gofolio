@@ -37,13 +37,15 @@ export default function SplitWords({
   return (
     <MotionTag
       className={className}
-      aria-label={text}
       variants={container}
       initial="hidden"
       {...(controlled
         ? { animate: play ? 'show' : 'hidden' }
         : { whileInView: 'show', viewport: { once: true, margin: '0px 0px -12% 0px' } })}
     >
+      {/* Screen readers get the sentence once, as real text (an aria-label on a
+          plain span is ignored by some readers); the animated words are hidden. */}
+      <span className="sr-only">{text}</span>
       {words.map((w, i) => (
         <span
           key={`${w}-${i}`}
