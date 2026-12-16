@@ -8,6 +8,7 @@ export default function FlagshipCard({ project, reverse = false }) {
   const { links } = project;
   const caseStudy = links?.caseStudy;
   const live = links?.live;
+  const liveLabel = links?.liveLabel ?? 'Live product';
   const github = links?.github;
 
   return (
@@ -84,7 +85,7 @@ export default function FlagshipCard({ project, reverse = false }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-xs font-medium text-text-secondary transition-colors hover:text-text-primary"
               >
-                Live product
+                {liveLabel}
                 <ExternalLink size={12} aria-hidden="true" />
               </a>
             ) : null}

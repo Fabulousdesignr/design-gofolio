@@ -598,6 +598,7 @@ const MAX_ATTEMPTS_PER_MODEL = 3;`,
     stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'RLS', 'Edge Functions'],
     links: {
       live: 'https://nuvotrain.vercel.app',
+      liveLabel: 'Beta deployment',
     },
     hero: {
       image: '/images/nuvotrain/workspace.png',

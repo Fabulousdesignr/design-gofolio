@@ -173,7 +173,7 @@ export default function CaseStudyTemplate() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 text-sm font-medium text-text-primary transition-colors hover:text-signal"
                     >
-                      Live product
+                      {links.liveLabel ?? 'Live product'}
                       <ExternalLink size={13} aria-hidden="true" />
                     </a>
                   ) : null}

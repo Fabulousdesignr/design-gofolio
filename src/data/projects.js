@@ -72,6 +72,7 @@ export const projects = [
     links: {
       caseStudy: '/work/nuvotrain',
       live: 'https://nuvotrain.vercel.app',
+      liveLabel: 'Beta deployment',
     },
     status: 'Closed beta prep',
     featured: true,
