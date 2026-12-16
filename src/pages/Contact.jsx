@@ -102,14 +102,14 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={openModal}
-                    className="inline-flex items-center justify-center gap-2 bg-paper px-6 py-3.5 text-sm font-semibold text-paper-ink transition-colors hover:bg-signal"
+                    className="btn btn-light btn-lg"
                   >
                     Send a project brief
-                    <ArrowUpRight size={15} aria-hidden="true" />
+                    <ArrowUpRight size={15} className="btn-arrow" aria-hidden="true" />
                   </button>
                   <a
                     href={`mailto:${site.email}`}
-                    className="inline-flex items-center justify-center gap-2 border border-line-strong px-6 py-3.5 text-sm font-medium text-text-primary transition-colors hover:border-signal-border hover:text-signal"
+                    className="btn btn-secondary btn-lg font-medium"
                   >
                     <Mail size={15} aria-hidden="true" />
                     Email directly
@@ -120,7 +120,7 @@ export default function Contact() {
                   <p className="font-mono text-[10px] uppercase tracking-[0.13em] text-text-tertiary">
                     Elsewhere
                   </p>
-                  <div className="mt-5 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2">
+                  <div className="mt-5 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
                     {CHANNELS.map(({ label, value, href, icon: Icon, note }) => (
                       <a
                         key={label}
@@ -149,7 +149,7 @@ export default function Contact() {
               </div>
 
               <aside className="lg:col-span-5">
-                <div className="border border-line bg-bg-panel p-6 md:p-8">
+                <div className="rounded-3xl border border-line bg-bg-panel p-6 md:p-8">
                   <p className="font-mono text-[10px] uppercase tracking-[0.13em] text-text-tertiary">
                     Useful context
                   </p>
@@ -183,7 +183,7 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="mt-6 border border-line p-6">
+                <div className="mt-6 rounded-2xl border border-line p-6">
                   <p className="font-mono text-[10px] uppercase tracking-[0.13em] text-text-tertiary">
                     Good fits
                   </p>

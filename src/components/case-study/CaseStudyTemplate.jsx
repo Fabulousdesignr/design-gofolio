@@ -93,7 +93,7 @@ export default function CaseStudyTemplate() {
           </p>
           <Link
             to="/work"
-            className="mt-8 inline-flex items-center gap-2 border border-line-strong px-5 py-3 text-sm font-medium text-text-primary transition-colors hover:border-signal-border hover:text-signal"
+            className="btn btn-secondary mt-8"
           >
             <ArrowLeft size={15} aria-hidden="true" />
             Back to work
@@ -204,7 +204,7 @@ export default function CaseStudyTemplate() {
               </p>
             </div>
 
-            <dl className="mt-10 grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-4">
+            <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
               {quickFacts.map((fact) => (
                 <div key={fact.label} className="bg-bg-primary p-4 md:p-5">
                   <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-text-tertiary">
@@ -266,7 +266,7 @@ export default function CaseStudyTemplate() {
                   ))}
                 </div>
 
-                <div className="mt-8 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-3">
+                <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
                   {overview.highlights.map((highlight) => (
                     <div key={highlight.title} className="bg-bg-primary p-5">
                       <h3 className="text-sm font-medium text-text-primary">{highlight.title}</h3>
@@ -285,7 +285,7 @@ export default function CaseStudyTemplate() {
                   ))}
                 </div>
 
-                <div className="mt-8 border-l border-signal-border bg-signal-soft/40 p-5 md:p-6">
+                <div className="mt-8 rounded-r-2xl border-l-2 border-signal-border bg-signal-soft/40 p-5 md:p-6">
                   <p className="font-mono text-[9px] uppercase tracking-[0.13em] text-signal">
                     {problem.opportunity.title}
                   </p>
@@ -296,7 +296,7 @@ export default function CaseStudyTemplate() {
               </CaseStudySection>
 
               <CaseStudySection id="objectives" index={2} title="Product objectives">
-                <div className="grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
                   {objectives.map((objective, index) => (
                     <div key={objective.title} className="bg-bg-primary p-5 md:p-6">
                       <span className="font-mono text-[10px] text-text-tertiary">
@@ -365,7 +365,7 @@ export default function CaseStudyTemplate() {
               <CaseStudySection id="ai" index={5} title="AI technologies and integrations">
                 <p className="case-study-prose">{ai.intro}</p>
 
-                <div className="mt-7 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2">
+                <div className="mt-7 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
                   {ai.items.map((item) => (
                     <div key={item.name} className="bg-bg-primary p-5">
                       <div className="flex items-center justify-between gap-3">
@@ -385,7 +385,7 @@ export default function CaseStudyTemplate() {
                 </div>
 
                 {ai.note ? (
-                  <div className="mt-6 border border-line p-5">
+                  <div className="mt-6 rounded-2xl border border-line p-5">
                     <p className="font-mono text-[9px] uppercase tracking-[0.13em] text-signal">
                       {ai.note.title}
                     </p>
@@ -399,7 +399,7 @@ export default function CaseStudyTemplate() {
               <CaseStudySection id="architecture" index={6} title="Technical architecture">
                 <p className="case-study-prose">{architecture.intro}</p>
 
-                <div className="mt-7 flex flex-col gap-2 border border-line bg-bg-panel p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-7 flex flex-col gap-2 rounded-2xl border border-line bg-bg-panel p-4 sm:flex-row sm:items-center sm:justify-between">
                   {architecture.flow.map((step, index) => (
                     <div key={step} className="flex items-center gap-2">
                       <span className="font-mono text-[9px] uppercase tracking-[0.06em] text-text-secondary">
@@ -416,7 +416,7 @@ export default function CaseStudyTemplate() {
                   ))}
                 </div>
 
-                <div className="mt-6 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2">
+                <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
                   {architecture.layers.map((layer) => (
                     <div key={layer.name} className="bg-bg-primary p-5">
                       <p className="font-mono text-[9px] uppercase tracking-[0.13em] text-signal">
@@ -528,7 +528,7 @@ export default function CaseStudyTemplate() {
               </CaseStudySection>
 
               <CaseStudySection id="demo" index={10} title="Live demonstration">
-                <div className="border border-line bg-bg-panel p-6 md:p-8">
+                <div className="rounded-3xl border border-line bg-bg-panel p-6 md:p-8">
                   <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                       <p className="font-mono text-[9px] uppercase tracking-[0.13em] text-signal">
@@ -545,7 +545,7 @@ export default function CaseStudyTemplate() {
                       href={demo.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex shrink-0 items-center gap-2 bg-paper px-5 py-3 text-sm font-semibold text-paper-ink transition-colors hover:bg-signal"
+                      className="btn btn-light shrink-0"
                     >
                       {demo.label}
                       <ExternalLink size={14} aria-hidden="true" />
@@ -559,7 +559,7 @@ export default function CaseStudyTemplate() {
                       playsInline
                       preload="metadata"
                       poster={hero.image}
-                      className="mt-7 w-full border border-line"
+                      className="mt-7 w-full overflow-hidden rounded-2xl border border-line"
                     >
                       Your browser does not support embedded video.
                     </video>
@@ -568,10 +568,10 @@ export default function CaseStudyTemplate() {
               </CaseStudySection>
 
               <CaseStudySection id="repository" index={11} title="GitHub repository">
-                <div className="border border-line p-6">
+                <div className="rounded-3xl border border-line p-6">
                   <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-start gap-4">
-                      <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border border-line text-text-secondary">
+                      <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line text-text-secondary">
                         {repository.public ? <GithubIcon size={16} /> : <Lock size={15} />}
                       </span>
                       <div>
@@ -589,7 +589,7 @@ export default function CaseStudyTemplate() {
                         href={repository.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex shrink-0 items-center gap-2 border border-line-strong px-4 py-2.5 text-xs font-medium text-text-primary transition-colors hover:border-signal-border hover:text-signal"
+                        className="btn btn-secondary btn-sm shrink-0"
                       >
                         View repository
                         <ExternalLink size={12} aria-hidden="true" />
@@ -600,7 +600,7 @@ export default function CaseStudyTemplate() {
               </CaseStudySection>
 
               <CaseStudySection id="lessons" index={12} title="Lessons learned">
-                <div className="grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
                   {lessons.map((lesson, index) => (
                     <div key={lesson.title} className="bg-bg-primary p-5 md:p-6">
                       <span className="font-mono text-[10px] text-signal">
@@ -655,10 +655,10 @@ export default function CaseStudyTemplate() {
               </div>
               <Link
                 to="/contact"
-                className="inline-flex shrink-0 items-center gap-2 bg-paper-ink px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-signal hover:text-paper-ink"
+                className="btn btn-ink shrink-0"
               >
                 Start a conversation
-                <ArrowUpRight size={14} aria-hidden="true" />
+                <ArrowUpRight size={14} className="btn-arrow" aria-hidden="true" />
               </Link>
             </div>
           </div>

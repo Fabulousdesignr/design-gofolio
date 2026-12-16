@@ -57,7 +57,7 @@ export default function Navbar({ isCaseStudy = false }) {
               href="https://gofolio.site"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-accent/10 text-accent border border-accent/20 hover:bg-accent/20 transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-accent/10 text-accent border border-accent/20 hover:bg-accent/20 tactile"
             >
               PM Portfolio <ArrowUpRight size={13} />
             </a>

@@ -93,11 +93,7 @@ export default function Work() {
                     type="button"
                     onClick={() => setActive(filter.id)}
                     aria-pressed={isActive}
-                    className={`border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors ${
-                      isActive
-                        ? 'border-signal-border bg-signal-soft text-signal'
-                        : 'border-line text-text-secondary hover:border-line-strong hover:text-text-primary'
-                    }`}
+                    className="pill font-mono text-[10px] uppercase tracking-[0.1em]"
                   >
                     {filter.label}
                   </button>

@@ -21,7 +21,7 @@ export default function FlagshipCard({ project, reverse = false }) {
         <div className="lg:col-span-7">
           <Link
             to={caseStudy}
-            className="block"
+            className="block rounded-2xl"
             aria-label={`Read the ${project.title} case study`}
           >
             <MediaFrame
@@ -72,10 +72,10 @@ export default function FlagshipCard({ project, reverse = false }) {
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link
               to={caseStudy}
-              className="inline-flex items-center gap-2 border border-line-strong px-4 py-2.5 text-xs font-medium text-text-primary transition-colors hover:border-signal-border hover:text-signal"
+              className="btn btn-secondary btn-sm"
             >
               Read case study
-              <ArrowUpRight size={14} aria-hidden="true" />
+              <ArrowUpRight size={14} className="btn-arrow" aria-hidden="true" />
             </Link>
 
             {live ? (

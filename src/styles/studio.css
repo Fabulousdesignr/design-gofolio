@@ -96,7 +96,7 @@ html {
   background: none;
   text-align: left;
   cursor: pointer;
-  transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--ui-dur-slow) var(--ui-ease);
 }
 
 .fg-card:hover,
@@ -229,7 +229,8 @@ html {
   align-items: center;
   gap: 1.6cqw;
   border: 1px solid rgba(199, 244, 100, 0.35);
-  padding: 1.2cqw 2.2cqw;
+  border-radius: 999px;
+  padding: 1.2cqw 2.6cqw;
   font-family: var(--font-mono);
   font-size: 2.8cqw;
   letter-spacing: 0.12em;
@@ -293,25 +294,36 @@ html {
   isolation: isolate;
 }
 
+/* Hover/focus surface: a rounded panel that fades and settles in, inset from
+   the dividers so the rows read as soft cards rather than table stripes. */
 .ix-row::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0.5rem 0;
   z-index: -1;
+  border-radius: var(--ui-radius-surface);
   background: var(--bg-alt);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: scale(0.985);
+  transition:
+    opacity var(--ui-dur-base) var(--ui-ease),
+    transform var(--ui-dur-slow) var(--ui-ease);
 }
 
 .ix-row:hover::before,
 .ix-row:focus-within::before,
 .ix-row.is-focus::before {
-  transform: scaleY(1);
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ix-row a:focus-visible {
+  outline-offset: -6px;
+  border-radius: var(--ui-radius-surface);
 }
 
 .ix-title {
-  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), color 300ms ease;
+  transition: transform var(--ui-dur-slow) var(--ui-ease), color var(--ui-dur-base) var(--ui-ease);
 }
 
 .ix-row:hover .ix-title {
@@ -319,7 +331,7 @@ html {
 }
 
 .ix-frame img {
-  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--ui-dur-slow) var(--ui-ease);
 }
 
 .ix-row:hover .ix-frame img {
@@ -331,6 +343,11 @@ html {
 .scene-field {
   position: relative;
   overflow: hidden;
+  border-radius: var(--ui-radius-surface);
+}
+
+.scene-media {
+  border-radius: var(--ui-radius-media);
 }
 
 .scene-media img {
@@ -343,7 +360,7 @@ html {
 /* ── Archive list ────────────────────────────────────────────────────── */
 
 .ar-row {
-  transition: color 300ms ease;
+  transition: color var(--ui-dur-base) var(--ui-ease);
 }
 
 .ar-list:hover .ar-row {
@@ -355,7 +372,7 @@ html {
 }
 
 .ar-arrow {
-  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--ui-dur-base) var(--ui-ease);
 }
 
 .ar-row:hover .ar-arrow {

@@ -10,7 +10,7 @@ export default function StatusPill({ children, tone = 'live', className = '' }) 
 
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] leading-none ${STYLES[tone] || STYLES.neutral} ${className}`}
+      className={`inline-flex items-center gap-2 rounded-xl border px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] leading-[1.3] ${STYLES[tone] || STYLES.neutral} ${className}`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${dot}`} aria-hidden="true" />
       {children}

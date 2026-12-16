@@ -160,7 +160,7 @@ export default function ShoveBetCaseStudy() {
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-violet-600 hover:bg-violet-500 rounded-full transition-all shadow-lg shadow-violet-900/30"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-violet-600 hover:bg-violet-500 rounded-full tactile shadow-lg shadow-violet-900/30"
               >
                 View Live Product <ExternalLink size={14} />
               </a>
@@ -353,7 +353,7 @@ export default function ShoveBetCaseStudy() {
                 <button
                   key={idx}
                   onClick={() => setActiveScreen(idx)}
-                  className={`px-4 py-2 text-xs font-semibold rounded-full transition-all cursor-pointer ${
+                  className={`px-4 py-2 text-xs font-semibold rounded-full tactile cursor-pointer ${
                     activeScreen === idx
                       ? 'bg-violet-600 text-white'
                       : 'bg-white/[0.04] text-white/60 hover:bg-white/[0.08] hover:text-white border border-white/[0.08]'
@@ -481,7 +481,7 @@ export default function ShoveBetCaseStudy() {
             <div className="flex flex-wrap items-center gap-4 shrink-0">
               <Link
                 to="/work"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-white/[0.06] hover:bg-white/[0.10] border border-white/[0.10] rounded-full transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-white/[0.06] hover:bg-white/[0.10] border border-white/[0.10] rounded-full tactile"
               >
                 All Projects <ArrowUpRight size={14} />
               </Link>

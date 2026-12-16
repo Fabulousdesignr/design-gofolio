@@ -140,7 +140,7 @@ function IndexPanel({ focusId, origin, onClose }) {
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="group inline-flex items-center gap-3 border border-line-strong px-3.5 py-2 text-[12px] font-medium text-text-primary transition-colors hover:border-text-secondary"
+              className="btn btn-secondary btn-sm group gap-3"
             >
               <span className="hidden sm:inline">Back to gallery</span>
               <span className="sm:hidden">Close</span>
@@ -258,7 +258,7 @@ function IndexRow({ project, order, number, highlighted }) {
         <motion.div
           layoutId={`project-frame-${project.id}`}
           className="ix-frame relative overflow-hidden bg-bg-elevated"
-          style={{ aspectRatio: project.ratio, width: frameWidth, borderRadius: 2, rotate: 0 }}
+          style={{ aspectRatio: project.ratio, width: frameWidth, borderRadius: 18, rotate: 0 }}
           transition={{ layout: TRAVEL, rotate: TRAVEL }}
         >
           <ProjectVisual project={project} eager small />
@@ -275,14 +275,14 @@ function IndexRow({ project, order, number, highlighted }) {
       {project.href ? (
         <ProjectLink
           project={project}
-          className="ar-row block outline-offset-[-2px] md:px-6"
+          className="ar-row block px-4 md:px-6"
           data-cursor={project.external ? 'Visit' : 'Open'}
           aria-label={`${project.title}: ${project.hrefLabel}${project.external ? ' (opens in a new tab)' : ''}`}
         >
           {body}
         </ProjectLink>
       ) : (
-        <div className="md:px-6" data-cursor="In development">
+        <div className="px-4 md:px-6" data-cursor="In development">
           {body}
         </div>
       )}
@@ -295,7 +295,7 @@ export function StatusTag({ project }) {
   const dev = project.inDevelopment;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.12em] ${
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] ${
         dev
           ? 'border-signal-border bg-signal-soft text-signal'
           : live

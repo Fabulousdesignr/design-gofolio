@@ -56,7 +56,7 @@ export default function Experiments() {
 
             <button
               onClick={openModal}
-              className="px-6 py-3.5 text-xs font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full transition-all shrink-0 cursor-pointer shadow-lg shadow-white/5"
+              className="px-6 py-3.5 text-xs font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full tactile shrink-0 cursor-pointer shadow-lg shadow-white/5"
             >
               Start a Conversation
             </button>

@@ -183,7 +183,7 @@ function Portrait() {
   return (
     <div ref={ref} className="lg:col-span-5">
       <motion.figure
-        className="relative overflow-hidden bg-[#f47a20]"
+        className="relative overflow-hidden rounded-3xl bg-[#f47a20]"
         initial={reduce ? false : { clipPath: 'inset(100% 0% 0% 0%)' }}
         whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
         viewport={{ once: true, margin: '0px 0px -10% 0px' }}
@@ -224,12 +224,12 @@ function Pillar({ pillar, index }) {
         {pillar.title}
       </h3>
       <p className="mt-3 text-sm leading-relaxed text-text-secondary">{pillar.line}</p>
-      <ul className="mt-7 border-t border-line">
+      <ul className="-mx-2 mt-6 divide-y divide-line">
         {pillar.items.map((item) => (
-          <li key={item.name} className="group relative overflow-hidden border-b border-line px-5 py-4">
+          <li key={item.name} className="group relative overflow-hidden rounded-xl px-5 py-4">
             <span
               aria-hidden="true"
-              className="absolute inset-0 origin-left scale-x-0 bg-bg-alt transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+              className="absolute inset-0 origin-left scale-x-0 rounded-xl bg-bg-alt transition-transform duration-500 ease-fluid group-hover:scale-x-100"
             />
             <span className="relative block text-[15px] font-medium text-text-primary">
               {item.name}

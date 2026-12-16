@@ -110,7 +110,7 @@ export default function StudioHero({ open, onOpen }) {
                 <button
                   type="button"
                   onClick={(event) => onOpen(null, { x: event.clientX, y: event.clientY })}
-                  className="group inline-flex items-center gap-3 bg-signal py-3.5 pl-5 pr-4 text-sm font-semibold text-paper-ink transition-colors hover:bg-paper"
+                  className="btn btn-primary btn-lg group gap-3 pl-5 pr-4"
                 >
                   <LayoutGrid
                     size={15}
@@ -127,10 +127,10 @@ export default function StudioHero({ open, onOpen }) {
                 <button
                   type="button"
                   onClick={openModal}
-                  className="inline-flex items-center gap-2 border border-line-strong bg-bg-primary/40 px-5 py-3.5 text-sm font-medium text-text-primary backdrop-blur-sm transition-colors hover:border-signal-border hover:text-signal"
+                  className="btn btn-secondary btn-lg backdrop-blur-sm"
                 >
                   Start a conversation
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <ArrowUpRight size={15} aria-hidden="true" className="btn-arrow" />
                 </button>
               </Magnetic>
               <Magnetic strength={0.22}>
@@ -138,7 +138,7 @@ export default function StudioHero({ open, onOpen }) {
                   href={site.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 border border-line-strong bg-bg-primary/40 px-5 py-3.5 text-sm font-medium text-text-primary backdrop-blur-sm transition-colors hover:border-text-primary"
+                  className="btn btn-secondary btn-lg backdrop-blur-sm"
                 >
                   <GitHubMark size={16} />
                   View my GitHub

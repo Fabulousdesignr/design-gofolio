@@ -22,6 +22,28 @@
   --signal-soft: rgba(199, 244, 100, 0.10);
   --signal-border: rgba(199, 244, 100, 0.28);
 
+  /* ── Shape, depth and motion system ─────────────────────────────
+     Soft geometry: one radius scale, three shadow levels, one easing
+     curve. Components use these through the classes in styles/ui.css. */
+  --ui-radius-chip: 999px;      /* tags, badges, pills */
+  --ui-radius-control: 12px;    /* small buttons, inputs, small images */
+  --ui-radius-button: 14px;     /* buttons */
+  --ui-radius-media: 16px;      /* image containers, thumbnails, code */
+  --ui-radius-card: 20px;       /* cards, panels, modals */
+  --ui-radius-surface: 28px;    /* large feature surfaces */
+
+  --ui-shadow-soft: 0 1px 0 rgba(244, 241, 234, 0.04) inset, 0 10px 28px -18px rgba(0, 0, 0, 0.7);
+  --ui-shadow-raised: 0 18px 40px -20px rgba(0, 0, 0, 0.8);
+  --ui-shadow-float: 0 40px 80px -36px rgba(0, 0, 0, 0.85);
+
+  --ui-ease: cubic-bezier(0.22, 1, 0.36, 1);   /* fluid ease-out for everything */
+  --ui-dur-fast: 140ms;   /* press feedback */
+  --ui-dur-base: 260ms;   /* hover, focus, colour */
+  --ui-dur-slow: 520ms;   /* images, larger surfaces */
+
+  --ui-hover-wash: rgba(244, 241, 234, 0.06);  /* soft hover background */
+  --ui-focus-ring: 0 0 0 4px rgba(199, 244, 100, 0.16);
+
   /* Legacy tokens kept for the older case-study workspace pages */
   --accent: #6366F1;
   --accent-hover: #4F46E5;
@@ -60,6 +82,22 @@
   --color-signal: var(--signal);
   --color-signal-soft: var(--signal-soft);
   --color-signal-border: var(--signal-border);
+
+  /* Tailwind's rounded-* scale, remapped onto the soft geometry above so
+     existing utilities and the new classes agree. */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+  --radius-4xl: 32px;
+
+  --shadow-soft: var(--ui-shadow-soft);
+  --shadow-raised: var(--ui-shadow-raised);
+  --shadow-float: var(--ui-shadow-float);
+
+  --ease-fluid: var(--ui-ease);
 }
 
 @layer base {
@@ -630,7 +668,7 @@
   .workspace-nav-tabs {
     display: none;
     padding: 3px;
-    border-radius: 10px;
+    border-radius: var(--ui-radius-chip);
     border: 1px solid var(--card-border);
     background: rgba(0, 0, 0, 0.35);
     gap: 2px;
@@ -646,9 +684,11 @@
     font-size: 0.75rem;
     font-weight: 600;
     padding: 0.45rem 0.85rem;
-    border-radius: 7px;
+    border-radius: var(--ui-radius-chip);
     color: var(--text-secondary);
-    transition: background 0.2s, color 0.2s;
+    transition:
+      background var(--ui-dur-base) var(--ui-ease),
+      color var(--ui-dur-base) var(--ui-ease);
   }
 
   .workspace-nav-tab:hover {
@@ -666,11 +706,13 @@
     font-size: 0.8rem;
     font-weight: 600;
     padding: 0.5rem 1rem;
-    border-radius: 8px;
+    border-radius: var(--ui-radius-control);
     border: 1px solid var(--card-border);
     color: var(--text-primary);
     background: transparent;
-    transition: background 0.2s, border-color 0.2s;
+    transition:
+      background var(--ui-dur-base) var(--ui-ease),
+      border-color var(--ui-dur-base) var(--ui-ease);
   }
 
   .workspace-btn:hover {
@@ -691,14 +733,17 @@
 
   /* Product frame */
   .product-frame {
-    border-radius: 12px;
+    border-radius: var(--ui-radius-media);
     overflow: hidden;
     border: 1px solid var(--card-border);
     background: rgba(0, 0, 0, 0.4);
     box-shadow:
       0 24px 56px -40px rgba(0, 0, 0, 0.85),
       inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    transition:
+      border-color var(--ui-dur-base) var(--ui-ease),
+      box-shadow var(--ui-dur-base) var(--ui-ease),
+      transform var(--ui-dur-base) var(--ui-ease);
   }
 
   .product-frame--focus {
@@ -1519,23 +1564,28 @@
 .panel {
   background: var(--bg-panel);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--ui-radius-card);
 }
 
 .panel-hover {
-  transition: border-color 220ms ease, transform 220ms ease, background-color 220ms ease;
+  transition:
+    border-color var(--ui-dur-base) var(--ui-ease),
+    transform var(--ui-dur-base) var(--ui-ease),
+    background-color var(--ui-dur-base) var(--ui-ease),
+    box-shadow var(--ui-dur-base) var(--ui-ease);
 }
 
 .panel-hover:hover {
   border-color: var(--line-strong);
   background: var(--bg-elevated);
-  transform: translateY(-2px);
+  box-shadow: var(--ui-shadow-raised);
+  transform: translateY(-3px);
 }
 
 .media-frame {
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--ui-radius-media);
   background: var(--bg-alt);
 }
 
@@ -1548,7 +1598,7 @@
 
 .media-zoom img,
 .media-zoom video {
-  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--ui-dur-slow) var(--ui-ease);
 }
 
 .media-zoom:hover img,
@@ -1561,8 +1611,8 @@
   align-items: center;
   gap: 0.35rem;
   border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 0.28rem 0.5rem;
+  border-radius: var(--ui-radius-chip);
+  padding: 0.3rem 0.65rem;
   font-family: var(--font-mono);
   font-size: 0.62rem;
   font-weight: 500;
@@ -1633,7 +1683,7 @@
 
 .footer-link {
   color: var(--text-secondary);
-  transition: color 180ms ease;
+  transition: color var(--ui-dur-base) var(--ui-ease);
 }
 
 .footer-link:hover {
@@ -1663,7 +1713,7 @@
 .code-block {
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--ui-radius-media);
   background: #0b0b0d;
 }
 
@@ -1735,11 +1785,12 @@
 
 /* Contact modal entry motion */
 .modal-backdrop {
-  animation: modal-fade-in 180ms ease-out both;
+  animation: modal-fade-in var(--ui-dur-base) var(--ui-ease) both;
 }
 
 .modal-panel {
-  animation: modal-rise-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  border-radius: var(--ui-radius-card);
+  animation: modal-rise-in 380ms var(--ui-ease) both;
 }
 
 @keyframes modal-fade-in {

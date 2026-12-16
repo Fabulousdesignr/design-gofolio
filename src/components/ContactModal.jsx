@@ -124,7 +124,7 @@ export default function ContactModal() {
       />
 
       <div
-        className="modal-panel relative my-auto flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden border border-line bg-bg-panel shadow-2xl"
+        className="modal-panel relative my-auto flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden border border-line bg-bg-panel shadow-float"
       >
         <div className="flex shrink-0 items-start justify-between gap-6 border-b border-line p-6 md:p-8">
           <div>
@@ -142,7 +142,7 @@ export default function ContactModal() {
           <button
             type="button"
             onClick={handleClose}
-            className="flex h-9 w-9 shrink-0 items-center justify-center border border-line text-text-secondary transition-colors hover:border-line-strong hover:text-text-primary"
+            className="btn btn-secondary btn-icon btn-sm shrink-0 text-text-secondary hover:text-text-primary"
             aria-label="Close modal"
           >
             <X size={16} />
@@ -160,7 +160,7 @@ export default function ContactModal() {
               <button
                 type="button"
                 onClick={handleClose}
-                className="mt-7 bg-paper px-5 py-3 text-sm font-semibold text-paper-ink transition-colors hover:bg-signal"
+                className="btn btn-light mt-7"
               >
                 Close
               </button>
@@ -179,7 +179,7 @@ export default function ContactModal() {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href={fallbackHref}
-                  className="inline-flex items-center gap-2 bg-paper px-5 py-3 text-sm font-semibold text-paper-ink transition-colors hover:bg-signal"
+                  className="btn btn-light"
                 >
                   Open the email again
                   <ArrowUpRight size={14} aria-hidden="true" />
@@ -205,11 +205,7 @@ export default function ContactModal() {
                       type="button"
                       onClick={() => setSelectedChip(chip === selectedChip ? '' : chip)}
                       aria-pressed={selectedChip === chip}
-                      className={`border px-3 py-1.5 text-xs transition-colors ${
-                        selectedChip === chip
-                          ? 'border-signal-border bg-signal-soft text-signal'
-                          : 'border-line text-text-secondary hover:border-line-strong hover:text-text-primary'
-                      }`}
+                      className="pill"
                     >
                       {chip}
                     </button>
@@ -226,7 +222,7 @@ export default function ContactModal() {
                     type="text"
                     name="name"
                     autoComplete="name"
-                    className="border border-line bg-bg-primary px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-tertiary focus:border-signal-border"
+                    className="field"
                     placeholder="Your name"
                   />
                 </label>
@@ -237,7 +233,7 @@ export default function ContactModal() {
                     type="email"
                     name="email"
                     autoComplete="email"
-                    className="border border-line bg-bg-primary px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-tertiary focus:border-signal-border"
+                    className="field"
                     placeholder="you@company.com"
                   />
                 </label>
@@ -250,7 +246,7 @@ export default function ContactModal() {
                     type="text"
                     name="company"
                     autoComplete="organization"
-                    className="border border-line bg-bg-primary px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-tertiary focus:border-signal-border"
+                    className="field"
                     placeholder="Optional"
                   />
                 </label>
@@ -259,7 +255,7 @@ export default function ContactModal() {
                   <input
                     type="text"
                     name="timeline"
-                    className="border border-line bg-bg-primary px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-tertiary focus:border-signal-border"
+                    className="field"
                     placeholder="e.g. next month, flexible"
                   />
                 </label>
@@ -269,7 +265,7 @@ export default function ContactModal() {
                 <span className="text-xs font-medium text-text-secondary">Project or role type</span>
                 <select
                   name="projectType"
-                  className="border border-line bg-bg-primary px-4 py-3 text-sm text-text-primary outline-none transition-colors focus:border-signal-border"
+                  className="field"
                   defaultValue=""
                 >
                   <option value="">Select an option</option>
@@ -287,20 +283,20 @@ export default function ContactModal() {
                   required
                   name="details"
                   rows={4}
-                  className="resize-none border border-line bg-bg-primary px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-tertiary focus:border-signal-border"
+                  className="field resize-none"
                   placeholder="The problem, the stage, the scope and what success looks like."
                 />
               </label>
 
               {!endpoint ? (
-                <p className="border border-line bg-bg-alt px-4 py-3 text-xs leading-relaxed text-text-secondary">
+                <p className="rounded-xl border border-line bg-bg-alt px-4 py-3 text-xs leading-relaxed text-text-secondary">
                   The form endpoint is not configured on this deployment. Submitting will open a
                   prepared email instead, so your message still reaches me.
                 </p>
               ) : null}
 
               {formState === 'error' ? (
-                <div className="flex items-start gap-3 border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200">
+                <div className="flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200">
                   <AlertCircle size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
                   <span>
                     The message could not be sent. Please try again or email{' '}
@@ -322,7 +318,7 @@ export default function ContactModal() {
                 <button
                   type="submit"
                   disabled={formState === 'sending'}
-                  className="inline-flex items-center justify-center gap-2 bg-paper px-5 py-3 text-sm font-semibold text-paper-ink transition-colors hover:bg-signal disabled:cursor-not-allowed disabled:opacity-60"
+                  className="btn btn-light"
                 >
                   {formState === 'sending' ? (
                     <>

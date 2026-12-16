@@ -39,7 +39,7 @@ export default function ExperimentTemplate({ experiment }) {
                 href={experiment.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full transition-all shadow-lg"
+                className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full tactile shadow-lg"
               >
                 Launch Product <ExternalLink size={14} />
               </a>

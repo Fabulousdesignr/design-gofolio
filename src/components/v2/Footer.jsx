@@ -19,7 +19,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <Link to="/" className="inline-flex items-center gap-3">
-              <span className="flex h-8 w-8 items-center justify-center border border-line-strong font-mono text-[10px] text-text-primary">
+              <span className="flex h-8 w-8 items-center justify-center rounded-[10px] border border-line-strong font-mono text-[10px] text-text-primary">
                 GO
               </span>
               <span className="text-sm font-semibold text-text-primary">{site.name}</span>

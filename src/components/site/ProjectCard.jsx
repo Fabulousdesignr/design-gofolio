@@ -20,8 +20,8 @@ export default function ProjectCard({ project, priority = false }) {
   );
 
   return (
-    <article className="group flex h-full flex-col border border-line bg-bg-panel transition-colors duration-300 hover:border-line-strong">
-      <div className="border-b border-line p-3">
+    <article className="lift group flex h-full flex-col overflow-hidden rounded-[24px] border border-line bg-bg-panel hover:border-line-strong">
+      <div className="border-b border-line p-3 [&_.media-frame]:rounded-xl">
         {hasInternal ? (
           <Link to={hasInternal} aria-label={`Read the ${project.title} case study`}>
             {media}

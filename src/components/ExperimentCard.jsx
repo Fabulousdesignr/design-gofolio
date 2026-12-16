@@ -5,7 +5,7 @@ export default function ExperimentCard({ experiment }) {
   const { title, description, heroImage, heroVideo, image, slug, platform, focus, liveUrl } = experiment;
 
   return (
-    <article className="group relative flex flex-col rounded-2xl bg-white/[0.02] border border-white/[0.08] hover:border-white/[0.18] overflow-hidden transition-all duration-500 hover:-translate-y-1">
+    <article className="group relative flex flex-col rounded-2xl bg-white/[0.02] border border-white/[0.08] hover:border-white/[0.18] overflow-hidden transition-all duration-500 ease-fluid hover:-translate-y-1">
       {/* Media Thumbnail */}
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-zinc-900 border-b border-white/[0.06]">
         {heroVideo ? (

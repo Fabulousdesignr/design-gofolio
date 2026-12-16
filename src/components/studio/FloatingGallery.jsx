@@ -174,7 +174,7 @@ function FloatingCard({ project, number, slot, index, mx, my, open, ready, enter
               <motion.span
                 layoutId={`project-frame-${project.id}`}
                 className="fg-frame block"
-                style={{ aspectRatio: project.ratio, rotate: slot.rot, borderRadius: 2 }}
+                style={{ aspectRatio: project.ratio, rotate: slot.rot, borderRadius: 14 }}
                 transition={{ layout: TRAVEL, rotate: TRAVEL }}
               >
                 <ProjectVisual project={project} eager small />

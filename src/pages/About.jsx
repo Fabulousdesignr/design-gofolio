@@ -111,7 +111,7 @@ export default function About() {
                   <a
                     href={site.links.cv}
                     download
-                    className="inline-flex items-center gap-2 bg-paper px-5 py-3 text-sm font-semibold text-paper-ink transition-colors hover:bg-signal"
+                    className="btn btn-light"
                   >
                     <Download size={15} aria-hidden="true" />
                     Download CV
@@ -138,7 +138,7 @@ export default function About() {
               </h2>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-3">
+            <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
               {STAGES.map((stage, index) => (
                 <div key={stage.label} className="bg-bg-primary p-6 md:p-8">
                   <div className="flex items-center justify-between">
@@ -211,7 +211,7 @@ export default function About() {
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="border border-line bg-bg-panel p-6 md:p-8 lg:col-span-7">
+              <div className="rounded-3xl border border-line bg-bg-panel p-6 md:p-8 lg:col-span-7">
                 <h3 className="text-xl font-semibold tracking-[-0.03em] text-text-primary">
                   {bootcamp.title}
                 </h3>

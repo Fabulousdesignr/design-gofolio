@@ -80,14 +80,14 @@ export default function ArchiveList() {
                       key={current.id}
                       src={current.image}
                       alt=""
-                      className="aspect-[4/3] w-full object-cover shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]"
+                      className="aspect-[4/3] w-full rounded-2xl object-cover shadow-float"
                       initial={{
                         opacity: 0,
                         scale: 0.85,
                         rotate: -4,
-                        clipPath: 'inset(50% 50% 50% 50%)',
+                        clipPath: 'inset(50% 50% 50% 50% round 20px)',
                       }}
-                      animate={{ opacity: 1, scale: 1, rotate: 0, clipPath: 'inset(0% 0% 0% 0%)' }}
+                      animate={{ opacity: 1, scale: 1, rotate: 0, clipPath: 'inset(0% 0% 0% 0% round 20px)' }}
                       exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
                       transition={{ duration: 0.55, ease: EASE_OUT }}
                     />
@@ -101,6 +101,10 @@ export default function ArchiveList() {
     </section>
   );
 }
+
+// Rows get a soft rounded surface on hover and focus.
+const ROW_LINK =
+  'block -mx-3 rounded-2xl px-3 transition-colors duration-300 ease-fluid hover:bg-[rgba(244,241,234,0.03)]';
 
 function ArchiveRow({ project, index, onEnter, inlineThumb }) {
   const inner = (
@@ -120,7 +124,7 @@ function ArchiveRow({ project, index, onEnter, inlineThumb }) {
           alt=""
           loading="lazy"
           decoding="async"
-          className="h-11 w-14 shrink-0 object-cover"
+          className="h-11 w-14 shrink-0 rounded-[10px] object-cover"
         />
       ) : null}
       <span className="min-w-0 flex-1 truncate font-display text-[clamp(1.4rem,3vw,2.6rem)] font-semibold tracking-[-0.045em]">
@@ -144,7 +148,7 @@ function ArchiveRow({ project, index, onEnter, inlineThumb }) {
   return (
     <li className="border-b border-line">
       {project.href && project.internal ? (
-        <Link to={project.href} className="block" {...shared}>
+        <Link to={project.href} className={ROW_LINK} {...shared}>
           {inner}
         </Link>
       ) : project.href ? (
@@ -152,7 +156,7 @@ function ArchiveRow({ project, index, onEnter, inlineThumb }) {
           href={project.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="block"
+          className={ROW_LINK}
           {...shared}
         >
           {inner}

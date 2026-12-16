@@ -58,10 +58,10 @@ export default function Navbar({ transparentAtTop = false }) {
     };
   }, [open]);
 
+  // Rounded hover surface; the active page gets a soft pill that slides
+  // between links (shared layoutId).
   const linkClass = ({ isActive }) =>
-    `relative py-2 text-[13px] font-medium transition-colors ${
-      isActive ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary'
-    }`;
+    `nav-link px-2.5 text-[13px] font-medium lg:px-3.5 ${isActive ? 'is-active' : ''}`;
 
   const solid = scrolled || open || !transparentAtTop;
 
@@ -69,7 +69,7 @@ export default function Navbar({ transparentAtTop = false }) {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:bg-paper focus:px-4 focus:py-2 focus:text-paper-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-xl focus:bg-paper focus:px-4 focus:py-2 focus:text-paper-ink"
       >
         Skip to content
       </a>
@@ -90,7 +90,7 @@ export default function Navbar({ transparentAtTop = false }) {
             className="group flex items-center gap-3"
             aria-label="Godwin Okechukwu, home"
           >
-            <span className="flex h-8 w-8 items-center justify-center border border-line-strong font-mono text-[10px] font-medium tracking-[0.08em] text-text-primary transition-colors group-hover:border-signal-border group-hover:text-signal">
+            <span className="flex h-9 w-9 items-center justify-center rounded-[11px] border border-line-strong font-mono text-[10px] font-medium tracking-[0.08em] text-text-primary transition-colors duration-300 ease-fluid group-hover:border-signal-border group-hover:text-signal">
               GO
             </span>
             <span className="hidden leading-tight sm:block">
@@ -103,7 +103,7 @@ export default function Navbar({ transparentAtTop = false }) {
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-0.5 md:flex">
             {NAV.slice(0, 5).map((item) => (
               <NavLink key={item.to} to={item.to} className={linkClass} end={item.to === '/'}>
                 {({ isActive }) => (
@@ -112,31 +112,31 @@ export default function Navbar({ transparentAtTop = false }) {
                     {isActive ? (
                       <motion.span
                         layoutId="nav-active"
-                        className="absolute -bottom-0.5 left-0 right-0 h-px bg-signal"
-                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        className="nav-link-indicator"
+                        transition={{ type: 'spring', stiffness: 420, damping: 38 }}
                       />
                     ) : null}
                   </>
                 )}
               </NavLink>
             ))}
-            <div className="flex items-center gap-2">
+            <div className="ml-3 flex items-center gap-2">
               <a
                 href={site.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile (opens in a new tab)"
-                className="inline-flex items-center gap-2 border border-line-strong px-3 py-2 text-[12px] font-medium text-text-primary transition-colors hover:border-text-primary lg:px-4"
+                className="btn btn-secondary btn-sm px-2.5 lg:px-3.5"
               >
                 <GitHubMark size={14} />
                 <span className="hidden lg:inline">GitHub</span>
               </a>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 border border-line-strong px-4 py-2 text-[12px] font-medium text-text-primary transition-colors hover:border-signal-border hover:text-signal"
+                className="btn btn-light btn-sm"
               >
                 Contact
-                <ArrowUpRight size={13} aria-hidden="true" />
+                <ArrowUpRight size={14} aria-hidden="true" className="btn-arrow" />
               </Link>
             </div>
           </nav>
@@ -147,14 +147,14 @@ export default function Navbar({ transparentAtTop = false }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile (opens in a new tab)"
-              className="inline-flex h-10 w-10 items-center justify-center border border-line text-text-primary"
+              className="btn btn-secondary btn-icon btn-sm"
             >
               <GitHubMark size={17} />
             </a>
             <button
               type="button"
               onClick={() => setOpen((value) => !value)}
-              className="inline-flex h-10 w-10 items-center justify-center border border-line text-text-primary"
+              className="btn btn-secondary btn-icon btn-sm"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
@@ -176,7 +176,7 @@ export default function Navbar({ transparentAtTop = false }) {
             transition={{ duration: 0.6, ease: EASE_OUT }}
           >
             <nav aria-label="Mobile" className="site-shell flex min-h-full flex-col py-8">
-              <div className="flex flex-col">
+              <div className="-mx-3 flex flex-col gap-1">
                 {NAV.map((item, index) => (
                   <motion.div
                     key={item.to}
@@ -189,8 +189,10 @@ export default function Navbar({ transparentAtTop = false }) {
                       end={item.to === '/'}
                       onClick={() => setOpen(false)}
                       className={({ isActive }) =>
-                        `flex items-center justify-between border-b border-line py-5 ${
-                          isActive ? 'text-text-primary' : 'text-text-secondary'
+                        `flex items-center justify-between rounded-2xl px-4 py-4 transition-colors duration-300 ease-fluid ${
+                          isActive
+                            ? 'bg-[rgba(244,241,234,0.07)] text-text-primary'
+                            : 'text-text-secondary hover:bg-[rgba(244,241,234,0.04)] hover:text-text-primary'
                         }`
                       }
                     >
@@ -222,32 +224,32 @@ export default function Navbar({ transparentAtTop = false }) {
                     setOpen(false);
                     openModal();
                   }}
-                  className="mt-6 flex w-full items-center justify-center gap-2 bg-paper px-5 py-3.5 text-sm font-semibold text-paper-ink"
+                  className="btn btn-light btn-lg mt-6 w-full"
                 >
                   Tell me about the project
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <ArrowUpRight size={15} aria-hidden="true" className="btn-arrow" />
                 </button>
 
                 <a
                   href={site.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 flex w-full items-center justify-center gap-2 border border-line-strong px-5 py-3.5 text-sm font-semibold text-text-primary"
+                  className="btn btn-secondary btn-lg mt-3 w-full"
                 >
                   <GitHubMark size={16} />
                   View my GitHub
                 </a>
 
-                <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-text-secondary">
+                <div className="-mx-3 mt-5 flex flex-wrap gap-1 text-sm">
                   <a
                     href={site.links.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-text-primary"
+                    className="btn btn-ghost btn-sm"
                   >
                     LinkedIn
                   </a>
-                  <a href={site.links.cv} download className="hover:text-text-primary">
+                  <a href={site.links.cv} download className="btn btn-ghost btn-sm">
                     Download CV
                   </a>
                 </div>

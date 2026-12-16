@@ -31,7 +31,7 @@ export default function Capabilities() {
           title="Technical range, stated honestly."
           intro="I work across product design, front-end development, backend fundamentals and applied AI. The levels below distinguish work I have delivered from areas I am actively learning."
           aside={
-            <div className="w-full max-w-xs border border-line bg-bg-panel p-5">
+            <div className="w-full max-w-xs rounded-2xl border border-line bg-bg-panel p-5">
               <p className="font-mono text-[10px] uppercase tracking-[0.13em] text-text-tertiary">
                 How to read this
               </p>
@@ -121,7 +121,7 @@ export default function Capabilities() {
               <div className="lg:col-span-8">
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
                   {toolGroups.map((group) => (
-                    <div key={group.title} className="border border-line bg-bg-primary p-5">
+                    <div key={group.title} className="rounded-2xl border border-line bg-bg-primary p-5">
                       <p className="font-mono text-[10px] uppercase tracking-[0.13em] text-text-tertiary">
                         {group.title}
                       </p>
@@ -150,7 +150,7 @@ export default function Capabilities() {
               </h2>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2">
+            <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
               {aiPrinciples.map((principle, index) => (
                 <div key={principle.title} className="bg-bg-primary p-6 md:p-8">
                   <span className="font-mono text-[10px] uppercase tracking-[0.13em] text-text-tertiary">

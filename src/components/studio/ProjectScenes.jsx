@@ -88,18 +88,18 @@ function Scene({ project, index, total, progress, stacked }) {
     <Magnetic strength={0.2}>
       <ProjectLink
         project={project}
-        className="group inline-flex items-center gap-3 border border-line-strong px-5 py-3 text-sm font-medium text-text-primary transition-colors hover:border-transparent hover:bg-paper hover:text-paper-ink"
+        className="btn btn-secondary group gap-3"
       >
         {project.cta}
         <ArrowUpRight
           size={15}
           aria-hidden="true"
-          className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          className="btn-arrow"
         />
       </ProjectLink>
     </Magnetic>
   ) : (
-    <p className="inline-flex items-center gap-3 border border-dashed border-line-strong px-5 py-3 text-sm text-text-tertiary">
+    <p className="inline-flex min-h-11 items-center gap-3 rounded-[var(--ui-radius-button)] border border-dashed border-line-strong px-5 py-3 text-sm text-text-tertiary">
       Case study in progress
     </p>
   );
@@ -111,7 +111,7 @@ function Scene({ project, index, total, progress, stacked }) {
       aria-labelledby={`scene-${project.id}`}
     >
       <motion.div
-        className="relative h-full origin-top overflow-hidden border-t border-line bg-bg-primary"
+        className="relative h-full origin-top overflow-hidden border-t border-line bg-bg-primary md:rounded-t-[var(--ui-radius-surface)]"
         style={stacked ? { scale } : undefined}
       >
         <div className="site-shell grid h-full grid-cols-1 gap-10 py-14 md:grid-cols-12 md:items-center md:gap-10 md:py-20">
@@ -217,7 +217,7 @@ function SceneVisual({ project, imageY }) {
   const width = `min(84%, calc(var(--field-h) * 0.8 * ${(w / h).toFixed(3)}))`;
   const inner = (
     <motion.div
-      className="scene-media relative mx-auto overflow-hidden shadow-[0_50px_90px_-40px_rgba(0,0,0,0.85)]"
+      className="scene-media relative mx-auto overflow-hidden shadow-float"
       style={{ aspectRatio: project.ratio, width, y: imageY }}
     >
       <ProjectVisual project={project} />

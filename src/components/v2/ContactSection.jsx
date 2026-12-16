@@ -32,14 +32,14 @@ export default function ContactSection() {
               <button
                 type="button"
                 onClick={openModal}
-                className="inline-flex items-center justify-center gap-2 bg-paper-ink px-6 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-signal hover:text-paper-ink"
+                className="btn btn-ink btn-lg"
               >
                 Start a conversation
-                <ArrowUpRight size={15} aria-hidden="true" />
+                <ArrowUpRight size={15} className="btn-arrow" aria-hidden="true" />
               </button>
               <a
                 href={`mailto:${site.email}`}
-                className="inline-flex items-center justify-center gap-2 border border-paper-ink/25 px-6 py-3.5 text-sm font-medium text-paper-ink transition-colors hover:border-paper-ink"
+                className="btn btn-ink-outline btn-lg font-medium"
               >
                 <Mail size={15} aria-hidden="true" />
                 {site.email}
